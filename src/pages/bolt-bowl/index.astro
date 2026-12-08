@@ -1,0 +1,39 @@
+---
+import AppPage from '../../layouts/AppPage.astro';
+import { bySlug } from '../../data/apps';
+const app = bySlug('bolt-bowl');
+const glance = [
+  { title: 'No accounts, ads or tracking', text: 'Bolt Bowl has no sign-in of its own, no ads and no analytics.' },
+  { title: 'Saves stay yours', text: 'On your device, and in your own iCloud if iCLOUD SAVES is on.' },
+  { title: 'Game Center is optional', text: 'Scores and online play go through Apple. We never see them.' },
+  { title: 'Nothing to sell', text: 'We collect nothing, so there is nothing to share, keep or delete.' },
+];
+---
+<AppPage app={app} glance={glance} updated="November 26, 2026" hasAbout>
+  <Fragment slot="privacy">
+    <p><strong>Bolt Bowl collects no personal data.</strong></p>
+    <ul>
+      <li>Bolt Bowl has no accounts of its own, no ads, no analytics and no tracking.</li>
+      <li>Your teams, save slots and settings are stored on your device. If you're signed in to iCloud and iCLOUD SAVES is on, your save slots also go to your own iCloud, so you can play them on your other Apple devices. Apple keeps them in your iCloud account; we never see them. To delete a save everywhere, use END CAREER in the game.</li>
+      <li><strong>Game Center (optional):</strong> if you're signed in to Apple's Game Center, the game sends your scores and achievements to Game Center for its leaderboards. Apple handles that data under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. We don't see it. Signed out, everything in the game still works.</li>
+      <li><strong>PLAY A FRIEND (optional):</strong> when you play a friend online, the game sends your moves and your Game Center name to your friend's device through Apple's Game Center, so you can play together. Your friend sees your Game Center name. There is no chat. We don't see or keep any of it.</li>
+      <li>About once a week the game downloads a small public file of team results from GitHub. The request sends nothing about you or your games. Like any website, GitHub's servers see the internet address that asks for the file (see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). Bolt Bowl never receives it.</li>
+      <li>Because we collect nothing, we have nothing to share, sell, keep or delete.</li>
+      <li>If this policy ever changes, this page will show the change and a new date.</li>
+    </ul>
+    <p>Questions: <a href="mailto:boltbowl.support@gmail.com">boltbowl.support@gmail.com</a></p>
+  </Fragment>
+  <Fragment slot="support">
+    <ul>
+      <li><strong>How to play:</strong> in the game, open HOW TO PLAY from the main menu.</li>
+      <li><strong>Saves:</strong> the game has three save slots and saves by itself. If a save ever can't be read, the game keeps it aside instead of writing over it, and offers to restore the last good copy.</li>
+      <li><strong>iCloud saves:</strong> with iCLOUD SAVES on in Settings, your Season careers show up on every iPhone, iPad and Mac signed in to the same iCloud. If two devices changed the same career, the game shows both and asks which one to keep.</li>
+      <li><strong>This week's matchups</strong> need the internet about once a week. Without it, the game uses the last results it has, and Pick Your Own always works.</li>
+      <li><strong>Something wrong?</strong> Email <a href="mailto:boltbowl.support@gmail.com">boltbowl.support@gmail.com</a>. Please say which device you use and what happened.</li>
+    </ul>
+  </Fragment>
+  <Fragment slot="about">
+    <p>Bolt Bowl is a parody. Teams are fictional robots and are not connected to or approved by any sports league or team.</p>
+    <p>Weekly results data: credit and license at <a href="https://github.com/tuckerfam5/bolt-bowl-data#credit">github.com/tuckerfam5/bolt-bowl-data</a>.</p>
+  </Fragment>
+</AppPage>

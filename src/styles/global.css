@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --color-paper: #f4f3ef;
+  --color-ink: #14161a;
+  --color-muted: #5b5e66;
+  --color-night: #0b0d12;
+  --color-card-dark: #15181f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-paper text-ink font-sans dark:bg-night dark:text-zinc-100;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent, #f5c542) 45%, transparent);
+  }
+}
+
+/* ---------- iPhone mockup ---------- */
+.phone {
+  --w: 220px;
+  width: var(--w);
+  aspect-ratio: 9 / 19.5;
+  border-radius: calc(var(--w) * 0.17);
+  padding: calc(var(--w) * 0.035);
+  background: linear-gradient(145deg, #3a3d44, #15171b 40%, #2a2d33);
+  box-shadow:
+    0 0 0 1.5px #55595f inset,
+    0 30px 60px -12px rgb(0 0 0 / 0.55),
+    0 0 70px -10px var(--glow, transparent);
+  flex: none;
+}
+.phone .screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--w) * 0.14);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: calc(var(--w) * 0.06);
+  background: var(--screen-bg);
+  text-align: center;
+}
+.phone .screen::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--w) * 0.035);
+  left: 50%;
+  translate: -50% 0;
+  width: 32%;
+  height: calc(var(--w) * 0.09);
+  background: #000;
+  border-radius: 99px;
+  z-index: 2;
+}
+.phone .screen > img.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal both cubic-bezier(0.2, 0.7, 0.2, 1);
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+  .float {
+    animation: float 7s ease-in-out infinite;
+  }
+  .float-slow {
+    animation: float 9s ease-in-out -3s infinite;
+  }
+  .tile .phone {
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tile:hover .phone {
+    transform: translateY(-10px) rotate(-2deg) scale(1.03);
+  }
+  .tile .tile-icon {
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tile:hover .tile-icon {
+    transform: rotate(-6deg) scale(1.08);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+  }
+}
+@keyframes float {
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* ---------- long-form policy text ---------- */
+.prose-policy h3 {
+  @apply font-display text-xl font-bold tracking-tight mt-8 mb-2;
+}
+.prose-policy p,
+.prose-policy li {
+  @apply leading-relaxed text-[17px] text-zinc-700 dark:text-zinc-300;
+}
+.prose-policy p {
+  @apply my-3;
+}
+.prose-policy ul {
+  @apply my-3 space-y-3 pl-0 list-none;
+}
+.prose-policy li {
+  @apply relative pl-6;
+}
+.prose-policy li::before {
+  content: '';
+  @apply absolute left-0 top-[0.7em] size-2 rounded-full;
+  background: var(--accent-strong);
+}
+.prose-policy strong {
+  @apply text-ink dark:text-white font-semibold;
+}
+.prose-policy a {
+  color: var(--accent-strong);
+  @apply underline decoration-1 underline-offset-2 hover:decoration-2;
+}
+
+/* Brighter accent text on dark backgrounds */
+[data-theme='dark'] main {
+  --accent-strong: var(--accent);
+}
+
+/* Real screenshots already include the status bar */
+.phone .screen:has(> img.shot)::before {
+  display: none;
+}

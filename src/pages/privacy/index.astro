@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppList from '../../components/AppList.astro';
+---
+<Base title="Privacy policies | tuckerfam5 apps" description="Plain-English privacy policies for Bolt Bowl, Bolt Slapshot and Nickel & Dime. None of them collects personal data.">
+  <section class="mx-auto max-w-3xl px-5 pt-16 sm:px-8">
+    <p class="text-sm font-semibold uppercase tracking-wide text-[#9a6b00] dark:text-[#f5c542]">Privacy</p>
+    <h1 class="mt-2 font-display text-5xl font-bold tracking-[-0.04em] sm:text-6xl">No ads. No tracking. No accounts.</h1>
+    <p class="mt-4 max-w-xl text-lg text-muted dark:text-zinc-400">None of these apps collects personal data. Each policy is short and written in plain English.</p>
+    <AppList anchor="privacy" blurb={{ 'bolt-bowl': 'Updated November 26, 2026', 'bolt-slapshot': 'Updated November 11, 2026', 'nickel-dime': 'Updated November 15, 2026' }} />
+  </section>
+</Base>

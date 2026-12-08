@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { bySlug } from '../../data/apps';
+const games = [
+  { app: bySlug('bolt-bowl'), emoji: '🏈', text: '7-on-7 robot football. Call the play, beat the defense, run a 17-game season and win the Bolt Bowl.' },
+  { app: bySlug('bolt-slapshot'), emoji: '🏒', text: 'Fast 3-on-3 robot hockey. Pass to charge the puck, one-timers, and big hits that shatter the glass.' },
+];
+---
+<Base title="Marc Tucker: robot sports games" description="Solo developer of fast robot sports games. $0.99, buy once, no ads.">
+  <section class="mx-auto max-w-xl px-5 pt-14 text-center sm:px-8">
+    <h1 class="font-display text-5xl font-bold tracking-[-0.04em]">Marc Tucker</h1>
+    <p class="mt-3 text-lg text-muted dark:text-zinc-400">Solo developer of fast robot sports games. $0.99, buy once, no ads.</p>
+    <div class="mt-10 grid gap-4 text-left">
+      {games.map(({ app, emoji, text }) => (
+        <a href={app.storeUrl} class="reveal group relative overflow-hidden rounded-[28px] p-6 text-white shadow-sm transition hover:-translate-y-1 hover:shadow-2xl" style={`background:${app.theme.bg}`}>
+          <div class="flex items-center gap-4">
+            <img src={`/${app.slug}/icon.png`} alt="" width="64" height="64" class="size-16 rounded-[15px] shadow-lg" />
+            <h2 class="font-display text-3xl font-bold tracking-tight">{emoji} {app.name}</h2>
+          </div>
+          <p class="mt-4 text-white/80">{text}</p>
+          <span class="mt-4 inline-block font-semibold" style={`color:${app.theme.accent}`}>Get {app.name} on the App Store &rarr;</span>
+        </a>
+      ))}
+    </div>
+    <p class="mt-6 text-sm text-muted dark:text-zinc-400">iPhone, iPad &amp; Mac &middot; No accounts, no in-app purchases</p>
+  </section>
+</Base>
