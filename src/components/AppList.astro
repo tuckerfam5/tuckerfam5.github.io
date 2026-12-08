@@ -1,0 +1,19 @@
+---
+import { apps } from '../data/apps';
+interface Props { anchor: 'privacy' | 'support'; blurb: Record<string, string> }
+const { anchor, blurb } = Astro.props;
+---
+<ul class="mt-10 grid gap-3">
+  {apps.map((a) => (
+    <li>
+      <a href={`/${a.slug}/#${anchor}`} class="reveal group flex items-center gap-5 rounded-[24px] bg-white p-5 ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:shadow-xl dark:bg-card-dark dark:ring-white/10">
+        <img src={`/${a.slug}/icon.png`} alt="" width="64" height="64" class="size-16 rounded-[15px] shadow-md" />
+        <span class="flex-1">
+          <span class="block font-display text-2xl font-bold tracking-tight">{a.name}</span>
+          <span class="block text-muted dark:text-zinc-400">{blurb[a.slug]}</span>
+        </span>
+        <span class="text-2xl transition group-hover:translate-x-1" style={`color:${a.theme.accentLight}`} aria-hidden="true">&rarr;</span>
+      </a>
+    </li>
+  ))}
+</ul>
