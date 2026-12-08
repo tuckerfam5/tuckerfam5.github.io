@@ -32,7 +32,7 @@ export const apps: App[] = [
     pitch: 'Call the play, beat the defense, run a 17-game season and win the Bolt Bowl.',
     platforms: 'iPhone, iPad and Mac',
     storeUrl: 'https://apps.apple.com/app/id6824889857',
-    screens: [],
+    screens: ['/bolt-bowl/screens/3-in-play.webp', '/bolt-bowl/screens/1-title.webp', '/bolt-bowl/screens/4-play-select.webp'],
     theme: {
       bg: 'radial-gradient(90% 90% at 85% 15%, #3b3110 0%, transparent 60%), #0b1020',
       accent: '#f5c542',
@@ -50,7 +50,7 @@ export const apps: App[] = [
     pitch: 'Pass to charge the puck, rip one-timers, and land hits that shatter the glass.',
     platforms: 'iPhone, iPad and Mac',
     storeUrl: 'https://apps.apple.com/us/app/bolt-slapshot-robot-hockey/id6831363629',
-    screens: [],
+    screens: ['/bolt-slapshot/screens/01-big-hit-glass.webp', '/bolt-slapshot/screens/06-title.webp', '/bolt-slapshot/screens/03-goal.webp'],
     theme: {
       bg: 'radial-gradient(90% 80% at 80% 100%, #16506e 0%, transparent 70%), #08162a',
       accent: '#35d6ff',
@@ -68,7 +68,7 @@ export const apps: App[] = [
     pitch: 'Plan your month, snap receipts and share a budget with family. Your data stays in your own iCloud.',
     platforms: 'iPhone, iPad, Mac and Apple Watch',
     storeUrl: '',
-    screens: [],
+    screens: ['/nickel-dime/screens/01-home.webp', '/nickel-dime/screens/05-insights.webp', '/nickel-dime/screens/03-budget.webp'],
     theme: {
       bg: 'radial-gradient(90% 90% at 85% 10%, #2f8a5f 0%, transparent 65%), #0f3a26',
       accent: '#5fd49c',

@@ -149,3 +149,8 @@
 [data-theme='dark'] main {
   --accent-strong: var(--accent);
 }
+
+/* Real screenshots already include the status bar */
+.phone .screen:has(> img.shot)::before {
+  display: none;
+}
