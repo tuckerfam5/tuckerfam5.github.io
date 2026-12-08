@@ -4,19 +4,20 @@ import { bySlug } from '../../data/apps';
 const app = bySlug('bolt-slapshot');
 const glance = [
   { title: 'No accounts, ads or tracking', text: 'Bolt Slapshot has no sign-in of its own, no ads and no analytics.' },
-  { title: 'Offline by design', text: 'Apart from Game Center, the game never uses the internet.' },
+  { title: 'Offline by design', text: 'Apart from Game Center and iCloud saves, the game never uses the internet.' },
   { title: 'Game Center is optional', text: 'Scores and achievements go through Apple. We never see them.' },
-  { title: 'Your stats stay on your device', text: 'Seasons, records and best scores never leave it.' },
+  { title: 'Your stats stay yours', text: 'Seasons and best scores stay on your device, or in your own iCloud if you turn on iCloud saves. We never see them.' },
 ];
 ---
-<AppPage app={app} glance={glance} updated="November 11, 2026" hasAbout>
+<AppPage app={app} glance={glance} updated="December 7, 2026" hasAbout>
   <Fragment slot="privacy">
     <p><strong>Bolt Slapshot collects no personal data.</strong></p>
     <ul>
       <li>There are no accounts of our own, no ads, no analytics and no tracking.</li>
       <li><strong>Game Center (optional):</strong> if you are signed in to Apple's Game Center, the game sends your scores and achievements to Game Center so they show on its leaderboards. Apple handles that data under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. We don't see it. Signed out, everything in the game still works.</li>
-      <li>Apart from Game Center, the game never uses the internet. This season's matchups for THIS WEEK are built into the app.</li>
-      <li>Your settings, seasons, records, practice stars and best scores are stored only on your device. We never see them. To delete them, delete the game from your device.</li>
+      <li><strong>iCloud saves (optional):</strong> if you're signed in to iCloud and iCLOUD SAVES is on in Settings, your Season (with past seasons and cups) and your practice stars and best scores also go to your own private iCloud, so they follow you to your other iPhone, iPad and Mac. Apple keeps them in your iCloud account under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. We never see them. Turn iCLOUD SAVES off to keep everything on this device only.</li>
+      <li>Apart from Game Center and iCloud saves, the game never uses the internet. This season's matchups for THIS WEEK and the real schedule are built into the app.</li>
+      <li>Your settings, reward picks and small-goal count are stored only on your device. Your seasons, records, practice stars and best scores are stored on your device and, with iCloud saves on, in your own iCloud. We never see any of it. To delete it from a device, delete the game from that device. To remove it from iCloud too, open Settings, tap your name, then iCloud, and delete Bolt Slapshot's data.</li>
       <li>Because we collect nothing, we have nothing to share, sell, keep or delete.</li>
       <li>If this policy ever changes, this page will show the change and a new date.</li>
     </ul>
@@ -25,7 +26,8 @@ const glance = [
   <Fragment slot="support">
     <ul>
       <li><strong>How to play:</strong> in the game, open HOW TO PLAY from the main menu. PRACTICE has short drills for skating, shooting, passing and defense.</li>
-      <li><strong>Season and Game Center:</strong> SEASON on the main menu plays a 12- to 84-game season with playoffs for the Bolt Cup; it saves by itself. GAME CENTER on the main menu shows leaderboards and achievements, or Apple's sign-in if you're signed out.</li>
+      <li><strong>Season and Game Center:</strong> SEASON on the main menu plays a 12- to 84-game season, or the REAL schedule, with playoffs for the Bolt Cup; it saves by itself. GAME CENTER on the main menu shows leaderboards and achievements, or Apple's sign-in if you're signed out.</li>
+      <li><strong>iCloud saves:</strong> with iCLOUD SAVES on in Settings, your Season and practice stars show up on every iPhone, iPad and Mac signed in to the same iCloud. If two devices changed the same Season, the game shows both and asks which one to keep.</li>
       <li><strong>On a Mac:</strong> arrows or WASD to skate. E or J to pass or poke, Space or K to shoot or check, Shift or L for turbo, Q or I to switch. A game controller works too.</li>
       <li><strong>Something wrong?</strong> Email <a href="mailto:boltbowl.support@gmail.com">boltbowl.support@gmail.com</a>. Please say which device you use and what happened.</li>
     </ul>
