@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nickel &amp; Dime: Privacy and Support</title>
+<meta name="description" content="Nickel &amp; Dime is a private budget planner for iPhone, iPad, Mac and Apple Watch. Privacy policy and support.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://tuckerfam5.github.io/nickel-dime/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tuckerfam5 apps">
+<meta property="og:title" content="Nickel &amp; Dime: Privacy and Support">
+<meta property="og:description" content="Nickel &amp; Dime is a private budget planner for iPhone, iPad, Mac and Apple Watch. Privacy policy and support.">
+<meta property="og:url" content="https://tuckerfam5.github.io/nickel-dime/">
+<meta property="og:image" content="https://tuckerfam5.github.io/nickel-dime/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --bg: #ffffff; --text: #16191f; --muted: #5a6270; --accent: #1f7a4d; --rule: #e3e6ea; }
   @media (prefers-color-scheme: dark) {
@@ -18,12 +31,31 @@
   a { color: var(--accent); }
   li { margin: 6px 0; }
   .small { color: var(--muted); font-size: 15px; }
+  .home { display: inline-block; font-size: 15px; text-decoration: none; margin-bottom: 24px; }
+  .home:hover { text-decoration: underline; }
+  .hero { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; }
+  .hero img { width: 88px; height: 88px; border-radius: 20px; flex: none; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+  .hero h1 { margin: 0; }
+  .hero p.lead { margin: 2px 0 0; }
+  .store { display: inline-flex; flex-direction: column; justify-content: center; background: #000; color: #fff; border: 1px solid #a6a6a6; border-radius: 10px; padding: 6px 16px; margin: 12px 0 0; text-decoration: none; line-height: 1.1; }
+  .store small { font-size: 11px; }
+  .store span { font-size: 20px; font-weight: 600; letter-spacing: -.3px; }
+  .store:hover { background: #222; }
+  footer { max-width: 640px; margin: 0 auto; padding: 24px 16px 40px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; text-align: center; }
+  footer a { color: var(--muted); }
+  @media (max-width: 420px) { .hero img { width: 68px; height: 68px; border-radius: 16px; } .hero h1 { font-size: 26px; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Nickel &amp; Dime</h1>
-  <p class="lead">A private budget planner for iPhone, iPad, Mac and Apple Watch.</p>
+  <a class="home" href="/">&larr; All apps</a>
+  <div class="hero">
+    <img src="icon.png" alt="Nickel &amp; Dime app icon" width="88" height="88">
+    <div>
+    <h1>Nickel &amp; Dime</h1>
+    <p class="lead">A private budget planner for iPhone, iPad, Mac and Apple Watch.</p>
+    </div>
+  </div>
 
   <h2 id="privacy">Privacy policy</h2>
   <p class="small">Last updated: November 15, 2026</p>
@@ -79,5 +111,9 @@
     <li><strong>Something wrong?</strong> Email <a href="mailto:boltbowl.support@gmail.com">boltbowl.support@gmail.com</a>. Please say which device you use and what happened. Never send your budget data, account numbers or receipts.</li>
   </ul>
 </main>
+<footer>
+  <a href="/">All apps</a> &middot; <a href="#privacy">Privacy</a> &middot; <a href="#support">Support</a> &middot; <a href="mailto:boltbowl.support@gmail.com">Contact</a><br>
+  &copy; 2026 Marc Tucker
+</footer>
 </body>
 </html>
