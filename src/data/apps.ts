@@ -67,7 +67,7 @@ export const apps: App[] = [
     tagline: 'A private budget planner',
     pitch: 'Plan your month, snap receipts and share a budget with family. Your data stays in your own iCloud.',
     platforms: 'iPhone, iPad, Mac and Apple Watch',
-    storeUrl: '',
+    storeUrl: 'https://apps.apple.com/us/app/nickel-dime-budget-planner/id6837355273',
     screens: ['/nickel-dime/screens/01-home.webp', '/nickel-dime/screens/05-insights.webp', '/nickel-dime/screens/03-budget.webp'],
     theme: {
       bg: 'radial-gradient(90% 90% at 85% 10%, #2f8a5f 0%, transparent 65%), #0f3a26',
