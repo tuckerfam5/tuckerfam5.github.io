@@ -1,118 +1,133 @@
 ---
 import Base from '../layouts/Base.astro';
-import Phone from '../components/Phone.astro';
-import { apps, bySlug } from '../data/apps';
-
-const bowl = bySlug('bolt-bowl');
-const slap = bySlug('bolt-slapshot');
-const nd = bySlug('nickel-dime');
-
-const chip =
-  'relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-semibold transition';
-const chipGlass = `${chip} bg-white/12 backdrop-blur hover:bg-white/22`;
-const chipSolid = `${chip} bg-white text-ink hover:-translate-y-0.5 hover:shadow-lg`;
+import StoreBadge from '../components/StoreBadge.astro';
+import Highlights from '../components/Highlights.astro';
+import { apps } from '../data/apps';
 ---
-
-<Base
+<Base showcase
   title="tuckerfam5 apps: Bolt Bowl, Bolt Slapshot and Nickel & Dime"
-  description="Small apps made with care: Bolt Bowl robot football, Bolt Slapshot robot hockey and the Nickel & Dime budget planner. No ads, no tracking.">
-  <section class="mx-auto max-w-6xl px-5 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-14">
-    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-      <h1 class="font-display text-[44px] leading-[0.98] font-bold tracking-[-0.045em] sm:text-7xl lg:max-w-3xl lg:text-[84px]">
-        Small apps, made with care.{' '}
-        <span class="text-zinc-400 dark:text-zinc-500">No ads, no&nbsp;tracking.</span>
-      </h1>
-      <p class="max-w-sm text-lg leading-relaxed text-muted dark:text-zinc-400">
-        Two fast robot sports games and a budget planner that keeps your money business yours. Built by one developer.
-      </p>
+  description="Robot sports and real-life budgets. Meet Bolt Bowl, Bolt Slapshot and Nickel & Dime, three independent apps by Marc Tucker. No ads, no tracking.">
+  <section class="stage">
+    <img class="stadium" alt="" width="1774" height="887" fetchpriority="high"
+      src="/stadium.webp" srcset="/stadium-sm.webp 1064w, /stadium.webp 1774w"
+      sizes="(max-width:760px) 136vw, 85vw" />
+    <div class="wrap">
+      <h1>Robot sports.<br/><span>Real-life budgets.</span></h1>
+      <p>Three apps by one independent developer.<br/>No ads. No tracking. No nonsense.</p>
+      <div class="actions">
+        <Highlights />
+        <a class="action" href="#apps">Explore apps
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section id="apps" class="mx-auto max-w-6xl px-3 sm:px-8" aria-label="Apps">
-    <div class="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12 lg:auto-rows-[150px]">
-      <!-- Bolt Bowl -->
-      <article
-        class="tile reveal group relative isolate flex flex-col overflow-hidden rounded-[30px] p-7 text-white shadow-sm lg:col-span-7 lg:row-span-3 sm:p-9"
-        style={`background:${bowl.theme.bg}`}>
-        <img src="/bolt-bowl/icon.png" alt="" width="72" height="72" class="tile-icon size-[72px] rounded-[17px] shadow-[0_8px_24px_rgb(0_0_0/.45)]" transition:name="icon-bolt-bowl" />
-        <h2 class="mt-4 font-display text-4xl font-bold tracking-tight"><a href="/bolt-bowl/" class="after:absolute after:inset-0 after:z-0">Bolt Bowl</a></h2>
-        <p class="mt-2 max-w-[19rem] text-[17px] leading-snug text-zinc-300">{bowl.tagline}. {bowl.pitch}</p>
-        <div class="mt-5 flex flex-wrap gap-2">
-          <a class={chipSolid} href={bowl.storeUrl}><svg viewBox="0 0 384 512" class="size-3.5 fill-current" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> App Store</a>
-          <a class={chipGlass} href="/bolt-bowl/#privacy">Privacy</a>
-          <a class={chipGlass} href="/bolt-bowl/#support">Support</a>
-        </div>
-        <Phone app={bowl} width={210} class="pointer-events-none relative mx-auto mt-10 -mb-52 rotate-6 lg:absolute lg:m-0 lg:right-12 lg:top-11" />
-      </article>
+  <nav class="quick" aria-label="Open an app">
+    {apps.map(a => <a href={`/${a.slug}/`}><img src={`/${a.slug}/icon.png`} alt="" width="50" height="50" />{a.name}</a>)}
+  </nav>
 
-      <!-- Bolt Slapshot -->
-      <article
-        class="tile reveal group relative isolate flex flex-col overflow-hidden rounded-[30px] p-7 text-white shadow-sm lg:col-span-5 lg:row-span-3 sm:p-9"
-        style={`background:${slap.theme.bg}`}>
-        <img src="/bolt-slapshot/icon.png" alt="" width="72" height="72" class="tile-icon size-[72px] rounded-[17px] shadow-[0_8px_24px_rgb(0_0_0/.45)]" transition:name="icon-bolt-slapshot" />
-        <h2 class="mt-4 font-display text-4xl font-bold tracking-tight"><a href="/bolt-slapshot/" class="after:absolute after:inset-0 after:z-0">Bolt Slapshot</a></h2>
-        <p class="mt-2 max-w-[19rem] text-[17px] leading-snug text-sky-100/80">{slap.tagline}. {slap.pitch}</p>
-        <div class="mt-5 flex flex-wrap gap-2">
-          <a class={chipSolid} href={slap.storeUrl}><svg viewBox="0 0 384 512" class="size-3.5 fill-current" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> App Store</a>
-          <a class={chipGlass} href="/bolt-slapshot/#privacy">Privacy</a>
-          <a class={chipGlass} href="/bolt-slapshot/#support">Support</a>
-        </div>
-        <Phone app={slap} width={200} class="pointer-events-none relative mx-auto mt-10 -mb-52 -rotate-12 lg:absolute lg:m-0 lg:-right-4 lg:top-[285px]" />
-      </article>
-
-      <!-- Nickel & Dime -->
-      <article
-        class="tile reveal group relative isolate flex flex-col overflow-hidden rounded-[30px] bg-gradient-to-br from-[#e5f4eb] to-[#cbe8d7] p-7 text-[#0f3a26] shadow-sm lg:col-span-7 lg:row-span-2 sm:p-9 dark:from-[#123a28] dark:to-[#0b2a1c] dark:text-emerald-50">
-        <img src="/nickel-dime/icon.png" alt="" width="72" height="72" class="tile-icon size-[72px] rounded-[17px] shadow-[0_8px_24px_rgb(0_0_0/.25)]" transition:name="icon-nickel-dime" />
-        <h2 class="mt-4 font-display text-4xl font-bold tracking-tight"><a href="/nickel-dime/" class="after:absolute after:inset-0 after:z-0">Nickel &amp; Dime</a></h2>
-        <p class="mt-2 max-w-[19rem] text-[17px] leading-snug opacity-80">{nd.pitch}</p>
-        <div class="mt-5 flex flex-wrap gap-2">
-          {nd.storeUrl && <a class={`${chip} bg-[#0f3a26] text-white dark:bg-white dark:text-[#0f3a26]`} href={nd.storeUrl}><svg viewBox="0 0 384 512" class="size-3.5 fill-current" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg> App Store</a>}
-          <a class={`${chip} bg-[#0f3a26]/10 hover:bg-[#0f3a26]/20 dark:bg-white/10 dark:hover:bg-white/20`} href="/nickel-dime/#privacy">Privacy</a>
-          <a class={`${chip} bg-[#0f3a26]/10 hover:bg-[#0f3a26]/20 dark:bg-white/10 dark:hover:bg-white/20`} href="/nickel-dime/#support">Support</a>
-        </div>
-        <Phone app={nd} width={190} class="pointer-events-none relative mx-auto mt-10 -mb-52 -rotate-6 lg:absolute lg:m-0 lg:right-16 lg:top-8" />
-      </article>
-
-      <!-- Privacy promise -->
-      <a
-        href="/privacy/"
-        class="tile reveal group relative flex flex-col justify-between gap-8 overflow-hidden rounded-[30px] bg-ink p-7 text-white shadow-sm lg:col-span-5 lg:row-span-2 sm:p-9 dark:bg-card-dark dark:ring-1 dark:ring-white/10">
-        <div class="flex gap-7 sm:gap-9">
-          {['ads', 'trackers', 'accounts'].map((w) => (
-            <div class="font-display text-6xl font-bold tracking-tighter">
-              0<span class="mt-1 block font-sans text-sm font-medium tracking-normal text-zinc-400">{w}</span>
-            </div>
-          ))}
-        </div>
-        <div>
-          <p class="max-w-sm text-[17px] leading-snug text-zinc-300">
-            None of these apps collects personal data. Read the plain-English privacy policies.
-          </p>
-          <span class="mt-4 inline-flex items-center gap-2 font-semibold text-[#f5c542]">
-            Privacy policies <span class="transition group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
-          </span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8" aria-labelledby="how">
-    <h2 id="how" class="reveal font-display text-4xl font-bold tracking-tight sm:text-5xl">How these apps are made</h2>
-    <div class="mt-10 grid gap-4 sm:grid-cols-3">
-      {
-        [
-          ['Buy once, play for good', 'The games cost one price, with no in-app purchases and no ads. Every update is included.'],
-          ['Private by design', 'No accounts, no ads, no analytics. Your saves and budgets live on your devices and in your own iCloud.'],
-          ['Everywhere you play', 'Built for iPhone, iPad and Mac, with Apple Watch and widgets for Nickel & Dime.'],
-        ].map(([h, p], i) => (
-          <div class="reveal rounded-[26px] bg-white p-7 shadow-sm ring-1 ring-black/5 dark:bg-card-dark dark:ring-white/10">
-            <span class="grid size-10 place-items-center rounded-full font-display text-lg font-bold text-white" style={`background:${apps[i].theme.accentLight}`}>{i + 1}</span>
-            <h3 class="mt-5 font-display text-2xl font-bold tracking-tight">{h}</h3>
-            <p class="mt-2 leading-relaxed text-muted dark:text-zinc-400">{p}</p>
+  <div class="shelf">
+  <section id="apps" class="wrap" aria-label="Apps">
+    {apps.map(a => (
+      <article style={`--shade:${a.theme.shade}`}>
+        <a class="poster" href={`/${a.slug}/`} aria-hidden="true" tabindex="-1">
+          <img alt="" width="1200" height="900" src={`/${a.slug}/poster.webp`}
+            srcset={`/${a.slug}/poster-sm.webp 720w, /${a.slug}/poster.webp 1200w`}
+            sizes="(max-width: 760px) 92vw, (max-width: 1550px) 30vw, 470px" />
+        </a>
+        <div class="card-copy">
+          <a class="product" href={`/${a.slug}/`}>
+            <img alt="" src={`/${a.slug}/icon.png`} width="64" height="64" transition:name={`icon-${a.slug}`}/>
+            <div><h2 class="display-title">{a.name}</h2><p>{a.tagline}</p></div>
+          </a>
+          <div class="actions">
+            {a.storeUrl && <StoreBadge href={a.storeUrl} name={a.name} />}
+            <a class="action" href={`/${a.slug}/`} aria-label={`Explore ${a.name}`}>Explore
+              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+            </a>
           </div>
-        ))
-      }
-    </div>
+          <div class="help">
+            <a href={`/${a.slug}/#privacy`} aria-label={`${a.name} privacy`}>Privacy</a>
+            <a href={`/${a.slug}/#support`} aria-label={`${a.name} support`}>Support</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+  </div>
+  <section class="wrap intro">
+    <h2 class="display-title">Hi, I’m Marc Tucker.</h2>
+    <p>I make games you can buy once and play for good, and a budget planner that keeps your family’s finances private. No ads, no tracking, no extra accounts.</p>
+    <p>Have a question or an idea? <a href="/support/">Get in touch</a>.</p>
   </section>
 </Base>
+
+<style>
+  .stage { --art: min(84vw,1320px); min-height:clamp(405px,40vw,630px); display:grid; align-items:center; padding:var(--header) 0 3rem }
+  .stadium { position:absolute; width:var(--art); max-width:none; top:clamp(1rem,2vw,2.25rem); right:max(0px,50% - 805px); mask-image:linear-gradient(to right,transparent,#000 32%,#000 98%,transparent),linear-gradient(transparent,#000 8%,#000 81%,transparent 96%); mask-composite:intersect }
+  h1 { font-size:clamp(2.45rem,5.05vw,5rem) }
+  h1 span { color:transparent; background:linear-gradient(110deg,#6ddaff,#68ffc1); background-clip:text }
+  .stage p { margin-top:1.2rem; font-size:clamp(1rem,1.57vw,1.55rem); letter-spacing:-.025em; line-height:1.42 }
+  .quick { display:none }
+  .shelf { background:linear-gradient(var(--color-night) 0 28%, transparent 28%) }
+  #apps { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.75rem,1.25vw,1.4rem); scroll-margin-top:-3rem }
+  article { background:var(--shade); color:white; overflow:hidden; border-radius:clamp(1rem,1.55vw,1.55rem); container-type:inline-size; box-shadow:0 10px 32px #0001 }
+  .poster { display:block; mask-image:linear-gradient(#000 59%,transparent 100%) }
+  .poster img { width:100%; transition:transform .5s cubic-bezier(.2,.65,.35,1) }
+  @media(hover:hover) and (prefers-reduced-motion:no-preference) {
+    article:hover .poster img { transform:scale(1.045) }
+  }
+  .card-copy { position:relative; margin-top:-6cqw; padding:0 7cqw 1.15rem }
+  .product { display:flex; gap:3cqw; align-items:center }
+  .product img { width:16cqw; border-radius:22%; box-shadow:0 4px 12px #0003 }
+  .product h2 { font-size:clamp(1.5rem,8.65cqw,2.6rem); letter-spacing:-.04em }
+  .product p { font-size:clamp(.85rem,4.38cqw,1.18rem); margin-top:.25rem; line-height:1.3 }
+  .card-copy .actions { margin-top:1.35rem; gap:7cqw }
+  .card-copy .action { font-size:clamp(.95rem,4.35cqw,1.15rem); gap:.3rem }
+  .help { display:flex; gap:1.6rem; margin-top:.6rem; font-size:.94rem }
+  .help a { display:inline-block; padding:.5rem 0 }
+  .help a, .intro a { text-decoration:underline; text-underline-offset:.25em }
+  .help a:hover, .intro a:hover { text-decoration-thickness:2px }
+  .intro { padding-top:clamp(2.5rem,4.5vw,5rem) }
+  .intro h2 { font-size:clamp(2rem,3vw,3rem); margin-bottom:1rem }
+  .intro p { font-size:clamp(1rem,1.4vw,1.25rem); max-width:76ch; margin-top:.4rem; line-height:1.55 }
+  @container (max-width: 325px) {
+    .card-copy { padding-inline:5cqw }
+    .card-copy .actions { gap:.85rem; flex-wrap:wrap }
+    .card-copy :global(.actions a:first-child) { padding-inline:.55rem; gap:.4rem }
+    .card-copy .action { font-size:.875rem }
+  }
+  @container (max-width: 276px) {
+    .product { min-height:5.2rem }
+    .card-copy .actions { flex-direction:column; align-items:start; gap:.3rem; margin-top:.65rem }
+    .help { margin-top:0 }
+  }
+  @media(min-width:761px) and (max-width:1020px) {
+    .stage { padding-bottom:2rem }
+    .stadium { top:50%; transform:translateY(-45%); right:-2%; mask-image:linear-gradient(to right,transparent 13%,#000 37%),linear-gradient(transparent,#000 8%,#000 81%,transparent 96%) }
+    .stage .actions { gap:1rem }
+    .stage .action { font-size:.88rem }
+    .stage p { font-size:max(14px,1.7vw) }
+    .stage .actions { gap:.8rem }
+    .stage .actions :global(.primary) { font-size:.88rem }
+  }
+  @media(max-width:760px) {
+    .stage { display:flex; flex-direction:column-reverse; text-align:center; padding:var(--header) 0 0; gap:0 }
+    .stadium { position:relative; top:0; right:auto; width:136vw; align-self:flex-end; margin-top:.25rem; mask-image:linear-gradient(transparent,#000 11%,#000 79%,transparent 97%) }
+    .stage .wrap { margin:1.05rem auto 0 }
+    h1 { font-size:min(10.55vw,3.55rem) }
+    .stage p { font-size:clamp(.83rem,3.95vw,1.08rem); margin-top:.85rem }
+    .stage .actions { justify-content:center; margin-top:1.1rem; gap:4vw }
+    .shelf { background:linear-gradient(var(--color-night) 0 10%, transparent 10%) }
+    .quick { display:flex; gap:.2rem; justify-content:center; padding:.5rem .5rem 1.7rem; color:white; background:var(--color-night) }
+    .quick a { width:32%; max-width:9rem; display:grid; justify-items:center; gap:.5rem; font-size:clamp(.71rem,3.3vw,.95rem); font-weight:600 }
+    .quick img { border-radius:22%; box-shadow:0 0 0 1px #ffffff30 }
+    #apps { grid-template-columns:1fr; max-width:480px; gap:1.25rem }
+  }
+  @media(max-width:379px) {
+    .stage .wrap { width:calc(100% - 1.25rem) }
+    .stage .actions { gap:.65rem }
+    .stage .actions :global(.primary) { padding-inline:.9rem }
+  }
+</style>

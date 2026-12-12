@@ -1,0 +1,109 @@
+---
+import type { App } from '../data/apps';
+interface Props { app: App }
+const { app } = Astro.props;
+const screens = app.screens.map(s => ({ ...s, url: `/${app.slug}/screens/${s.file}.webp` }));
+---
+<section id="screenshots" aria-label={`${app.name} screenshots`}>
+  <app-gallery class="wrap">
+    <div class="thumbs">
+      {screens.map((screen,i) => (
+        <button type="button" data-index={i} aria-label={`Show ${screen.title}`} aria-pressed={i===0}>
+          <img src={screen.url} alt={screen.alt} width="660" height="1434" />
+        </button>
+      ))}
+    </div>
+    <button class="preview" type="button" aria-label="Enlarge selected screenshot" aria-haspopup="dialog">
+      <img src={screens[0].url} alt={screens[0].alt} width="660" height="1434" />
+      <span aria-hidden="true">↗</span>
+    </button>
+    <div class="features">
+      {screens.map((screen,i) => (
+        <div>
+          <button type="button" data-index={i} aria-expanded={i===0} aria-controls={`feature-${i}`}>
+            <span>{i+1}</span>{screen.title}
+          </button>
+          <p id={`feature-${i}`} hidden={i!==0}>{screen.description}</p>
+        </div>
+      ))}
+    </div>
+    <dialog aria-label={`${app.name} full screenshot`}>
+      <form method="dialog"><button aria-label="Close screenshot" autofocus>×</button></form>
+      <img src={screens[0].url} alt={screens[0].alt} width="660" height="1434"/>
+    </dialog>
+  </app-gallery>
+  <ul class="wrap facts" aria-label="Highlights">
+    {app.facts.map(fact => <li>{fact}</li>)}
+  </ul>
+</section>
+<script>
+  class AppGallery extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog')!;
+      const preview = this.querySelector<HTMLButtonElement>('.preview')!;
+      const thumbs = [...this.querySelectorAll<HTMLImageElement>('.thumbs img')];
+      const buttons = this.querySelectorAll<HTMLButtonElement>('[data-index]');
+      buttons.forEach(button => {
+        button.onclick = () => {
+          const index = Number(button.dataset.index);
+          const image = thumbs[index];
+          buttons.forEach(b => {
+            const active = b.dataset.index === button.dataset.index;
+            b.setAttribute(b.hasAttribute('aria-expanded') ? 'aria-expanded' : 'aria-pressed', String(active));
+          });
+          this.querySelectorAll('p').forEach((p,i) => p.hidden = i !== index);
+          this.querySelectorAll<HTMLImageElement>('.preview img, dialog img').forEach(img => {
+            img.src = image.src;
+            img.alt = image.alt;
+          });
+        };
+      });
+      preview.onclick = () => dialog.showModal();
+      dialog.onclick = event => { if (event.target === dialog) dialog.close() };
+    }
+  }
+  customElements.define('app-gallery', AppGallery);
+</script>
+<style>
+  section { background:var(--color-night); color:white; padding:clamp(1.6rem,3vw,3rem) 0 3rem; scroll-margin-top:-1.5rem }
+  app-gallery { display:grid; grid-template-columns:1.3fr 1fr .95fr; align-items:center; gap:2.1vw }
+  .facts { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem 1.75rem; margin-top:2rem; font-size:.92rem; color:#dae3ef }
+  .facts li::before { content:'✓'; color:var(--accent); margin-right:.5rem }
+  .thumbs { display:flex; gap:3%; min-width:0 }
+  .thumbs button { min-width:0; border-radius:1vw; overflow:hidden; outline:1px solid #ffffff70 }
+  .thumbs [aria-pressed=true] { outline:3px solid var(--accent) }
+  .thumbs button:focus-visible { outline:3px solid #fff; outline-offset:5px }
+  .preview { position:relative; background:#000; border-radius:1.3rem; overflow:hidden; border:1px solid #ffffff70; cursor:zoom-in }
+  .preview img { width:100%; aspect-ratio:1.35; object-fit:cover; object-position:center }
+  @media(min-width:1021px) {
+    .preview img[src*="01-home"] { object-position:50% 18% }
+    .preview img[src*="03-goal"] { object-position:50% 32% }
+  }
+  .preview span, form button { position:absolute; top:.65rem; right:.65rem; display:grid; place-items:center; line-height:1; font-size:1.45rem; width:2.75rem; height:2.75rem; border-radius:50%; background:#030916dc; color:white }
+  .features > div + div { border-top:1px solid #fff4 }
+  .features button { width:100%; text-align:left; display:flex; align-items:center; gap:.65em; font:750 clamp(1.05rem,1.65vw,1.65rem)/1.2 var(--font-display); padding:.95em 0; letter-spacing:-.025em }
+  .features button::after { content:''; width:.46em; height:.46em; border:solid white; border-width:0 2px 2px 0; transform:rotate(45deg); margin:0 .3em 0 auto; flex:none }
+  .features [aria-expanded=true]::after { transform:rotate(225deg) }
+  .features span { display:grid; place-items:center; background:#d7dcea; color:#060b16; width:1.7em; height:1.7em; border-radius:50%; font-size:.82em; flex:none }
+  [aria-expanded=true] span { background:var(--accent) }
+  .features p { color:#d5dfef; margin:0 0 1.5rem; font-size:clamp(.93rem,1.2vw,1.12rem) }
+  dialog { margin:auto; border-radius:1.5rem; background:transparent }
+  dialog img { width:auto; height:min(90dvh,190vw); object-fit:contain }
+  dialog::backdrop { background:#010611dd; backdrop-filter:blur(10px) }
+  form button { font-size:2rem; border:1px solid #fff9 }
+  @media(max-width:1020px) {
+    app-gallery { grid-template-columns:1fr 1fr; gap:1.5rem }
+    .thumbs { grid-column:1; grid-row:2; width:min(100%,16rem); justify-self:center }
+    .preview { width:min(100%,16rem); justify-self:center }
+    .preview img { aspect-ratio:660/1434 }
+    .features { grid-column:2; grid-row:1 / 3 }
+  }
+  @media(max-width:640px) {
+    app-gallery { display:flex; flex-direction:column; gap:1rem }
+    .preview { order:-1; width:min(47vw,14rem); border-radius:1rem }
+    .thumbs { width:10.5rem; gap:.5rem }
+    .thumbs button { border-radius:.45rem }
+    .thumbs img { height:4rem; object-fit:cover }
+    .features { width:100% }
+  }
+</style>

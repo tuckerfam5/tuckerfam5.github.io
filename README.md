@@ -10,7 +10,9 @@ Home page, privacy policies and support pages for my apps, built with [Astro](ht
 
 - App names, colors, App Store links and screenshots: `src/data/apps.ts`
 - Privacy and support text: `src/pages/<app>/index.astro`
-- Screenshots: put PNGs in `public/<app>/screens/` and list them in `screens` in `src/data/apps.ts`
+- Screenshots: add portrait WebP images in `public/<app>/screens/`. List each in `screens` in `src/data/apps.ts` with a file name (without extension), title, description and alt text.
+- Cover art: `public/stadium{,-sm}.webp` (2:1) and `public/<app>/poster{,-sm}.webp` (4:3). The artwork is promotional illustration. Gallery images show the actual apps.
+- Game highlights: a silent portrait H.264 clip at `public/<app>/highlight.mp4` with the `highlight` description in `src/data/apps.ts`. The homepage plays the clips in app order on request.
 
 ## Running locally
 

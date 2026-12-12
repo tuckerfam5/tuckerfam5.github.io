@@ -1,0 +1,61 @@
+---
+import { apps, type App } from '../data/apps';
+interface Props { game?: App }
+const { game } = Astro.props;
+const games = game ? [game] : apps.filter(a => a.highlight);
+---
+<game-highlights>
+  <button class:list={['action', { primary: !game }]} type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2v16l14-8Z"/></svg>
+    {game ? 'Play highlights' : 'Watch highlights'}
+  </button>
+  <dialog aria-label="Gameplay highlights">
+    <div class="controls">
+      {games.map((a,i) => <button type="button" aria-pressed={i===0} data-game={a.slug}
+        data-description={a.highlight}>{a.name}</button>)}
+      <form method="dialog"><button aria-label="Close highlights" autofocus>×</button></form>
+    </div>
+    <video playsinline muted controls preload="none" aria-describedby="clip-caption"></video>
+    <p id="clip-caption" aria-live="polite"></p>
+  </dialog>
+</game-highlights>
+<script>
+  class GameHighlights extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog')!;
+      const video = dialog.querySelector('video')!;
+      const clips = [...dialog.querySelectorAll<HTMLButtonElement>('[data-game]')];
+      const caption = dialog.querySelector('p')!;
+      let current = 0;
+      const show = (index: number) => {
+        current = index;
+        const button = clips[index];
+        clips.forEach((b,i) => b.setAttribute('aria-pressed', String(i === index)));
+        caption.textContent = button.dataset.description!;
+        video.setAttribute('aria-label', button.textContent + ' gameplay');
+        video.src = '/' + button.dataset.game + '/highlight.mp4';
+        video.play().catch(() => { /* Native controls remain available. */ });
+      };
+      this.querySelector('button')!.onclick = () => {
+        dialog.showModal();
+        show(0);
+      };
+      clips.forEach((b,i) => b.onclick = () => show(i));
+      video.onended = () => { if (current + 1 < clips.length && dialog.open) show(current + 1) };
+      dialog.onclose = () => { video.pause(); video.removeAttribute('src'); video.load() };
+      dialog.onclick = event => { if (event.target === dialog) dialog.close() };
+    }
+  }
+  customElements.define('game-highlights', GameHighlights);
+</script>
+<style>
+  .primary { border-radius:3rem; padding:0 1.3em; background:white; color:#060c17; font-weight:750 }
+  dialog { margin:auto; border-radius:1.3rem; color:#fff; background:#10192c; width:min(94vw,26rem); max-height:96dvh }
+  dialog::backdrop { background:#010611d9; backdrop-filter:blur(12px) }
+  .controls { display:flex; align-items:center; gap:.25rem; padding:.5rem; font-size:clamp(.8rem,3.5vw,1rem) }
+  .controls button { min-height:44px; padding-inline:.65rem; border-radius:.7rem; font-weight:600 }
+  [aria-pressed=true] { background:#fff; color:#060c17 }
+  form { margin-left:auto; font:1.7rem/1 var(--font-sans) }
+  video { width:100%; height:min(70dvh,180vw); background:#000 }
+  p { padding:.85rem 1.2rem; text-align:center; font-size:.92rem }
+</style>
