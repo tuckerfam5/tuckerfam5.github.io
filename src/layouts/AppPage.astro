@@ -13,7 +13,7 @@ interface Props {
   hasAbout?: boolean;
 }
 const { app, glance, updated, hasAbout = false } = Astro.props;
-const description = `${app.name} is ${app.tagline.toLowerCase().replace(/^a /, 'a ')} for ${app.platforms}. Privacy policy and support.`;
+const description = `${app.name} for ${app.platforms}. ${app.pitch} Privacy and support.`;
 const sections = [
   { id: 'screenshots', label: 'Screenshots' },
   { id: 'privacy', label: 'Privacy' },
@@ -41,7 +41,7 @@ const sections = [
         {app.storeUrl && <StoreBadge href={app.storeUrl} name={app.name} />}
         {app.highlight && <Highlights game={app} />}
       </div>
-      <p class="promise">{app.highlight ? 'Buy once. No in-app purchases.' : 'No ads. No sign-in. No tracking.'}</p>
+      <p class="promise">{app.highlight ? 'Buy once. No in-app purchases.' : 'Buy once. No subscription.'}</p>
     </div>
   </section>
   <nav class="sections" aria-label="On this page">

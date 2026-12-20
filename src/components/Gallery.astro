@@ -5,6 +5,7 @@ const { app } = Astro.props;
 const screens = app.screens.map(s => ({ ...s, url: `/${app.slug}/screens/${s.file}.webp` }));
 ---
 <section id="screenshots" aria-label={`${app.name} screenshots`}>
+  {app.screenPreview && <p class="preview-label">{app.name} {app.screenPreview} · Screenshot preview</p>}
   <app-gallery class="wrap">
     <div class="thumbs">
       {screens.map((screen,i) => (
@@ -32,6 +33,10 @@ const screens = app.screens.map(s => ({ ...s, url: `/${app.slug}/screens/${s.fil
       <img src={screens[0].url} alt={screens[0].alt} width="660" height="1434"/>
     </dialog>
   </app-gallery>
+  <div class="wrap release">
+    <h2>What’s new in {app.release.version}</h2>
+    <p>{app.release.summary}</p>
+  </div>
   <ul class="wrap facts" aria-label="Highlights">
     {app.facts.map(fact => <li>{fact}</li>)}
   </ul>
@@ -66,7 +71,11 @@ const screens = app.screens.map(s => ({ ...s, url: `/${app.slug}/screens/${s.fil
 </script>
 <style>
   section { background:var(--color-night); color:white; padding:clamp(1.6rem,3vw,3rem) 0 3rem; scroll-margin-top:-1.5rem }
+  .preview-label { color:var(--accent); text-align:center; margin-bottom:1.4rem; font-weight:650 }
   app-gallery { display:grid; grid-template-columns:1.3fr 1fr .95fr; align-items:center; gap:2.1vw }
+  .release { margin-top:2rem; padding-top:1.5rem; border-top:1px solid #fff3; text-align:center }
+  .release h2 { font:750 1.5rem/1.2 var(--font-display); color:var(--accent) }
+  .release p { margin:.65rem auto 0; max-width:72ch; color:#d5dfef; line-height:1.55; text-wrap:pretty }
   .facts { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem 1.75rem; margin-top:2rem; font-size:.92rem; color:#dae3ef }
   .facts li::before { content:'✓'; color:var(--accent); margin-right:.5rem }
   .thumbs { display:flex; gap:3%; min-width:0 }
@@ -76,8 +85,10 @@ const screens = app.screens.map(s => ({ ...s, url: `/${app.slug}/screens/${s.fil
   .preview { position:relative; background:#000; border-radius:1.3rem; overflow:hidden; border:1px solid #ffffff70; cursor:zoom-in }
   .preview img { width:100%; aspect-ratio:1.35; object-fit:cover; object-position:center }
   @media(min-width:1021px) {
-    .preview img[src*="01-home"] { object-position:50% 18% }
-    .preview img[src*="03-goal"] { object-position:50% 32% }
+    .preview img[src*="home-wealth"] { object-position:50% 18% }
+    .preview img[src*="split-details"] { object-position:50% 41% }
+    .preview img[src*="stadium"] { object-position:50% 39% }
+    .preview img[src*="friend"] { object-position:50% 24% }
   }
   .preview span, form button { position:absolute; top:.65rem; right:.65rem; display:grid; place-items:center; line-height:1; font-size:1.45rem; width:2.75rem; height:2.75rem; border-radius:50%; background:#030916dc; color:white }
   .features > div + div { border-top:1px solid #fff4 }

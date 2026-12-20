@@ -30,17 +30,29 @@ import { apps } from '../data/apps';
   <div class="shelf">
   <section id="apps" class="wrap" aria-label="Apps">
     {apps.map(a => (
-      <article style={`--shade:${a.theme.shade}`}>
+      <article style={`--shade:${a.theme.shade};--glow:${a.theme.accent}`}>
         <a class="poster" href={`/${a.slug}/`} aria-hidden="true" tabindex="-1">
           <img alt="" width="1200" height="900" src={`/${a.slug}/poster.webp`}
             srcset={`/${a.slug}/poster-sm.webp 720w, /${a.slug}/poster.webp 1200w`}
             sizes="(max-width: 760px) 92vw, (max-width: 1550px) 30vw, 470px" />
         </a>
+        <details>
+          <summary>
+            <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><rect x="5" y="1" width="10" height="18" rx="2"/><path d="M8 16h4"/></svg>
+            <span class="show">See screens</span><span class="hide">Show artwork</span>
+            <span class="sr-only"> for {a.name}</span>
+          </summary>
+          <div class="screens">
+            {a.screenPreview && <strong>{a.screenPreview} preview</strong>}
+            {a.screens.map(screen => <img loading="lazy" width="660" height="1434" src={`/${a.slug}/screens/${screen.file}.webp`} alt={screen.alt} />)}
+          </div>
+        </details>
         <div class="card-copy">
           <a class="product" href={`/${a.slug}/`}>
             <img alt="" src={`/${a.slug}/icon.png`} width="64" height="64" transition:name={`icon-${a.slug}`}/>
             <div><h2 class="display-title">{a.name}</h2><p>{a.tagline}</p></div>
           </a>
+          <p class="hook"><b>{a.release.version}</b> {a.hook}</p>
           <div class="actions">
             {a.storeUrl && <StoreBadge href={a.storeUrl} name={a.name} />}
             <a class="action" href={`/${a.slug}/`} aria-label={`Explore ${a.name}`}>Explore
@@ -72,12 +84,25 @@ import { apps } from '../data/apps';
   .quick { display:none }
   .shelf { background:linear-gradient(var(--color-night) 0 28%, transparent 28%) }
   #apps { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.75rem,1.25vw,1.4rem); scroll-margin-top:-3rem }
-  article { background:var(--shade); color:white; overflow:hidden; border-radius:clamp(1rem,1.55vw,1.55rem); container-type:inline-size; box-shadow:0 10px 32px #0001 }
+  article { position:relative; background:var(--shade); color:white; overflow:hidden; border-radius:clamp(1rem,1.55vw,1.55rem); container-type:inline-size; box-shadow:0 10px 32px #0001 }
   .poster { display:block; mask-image:linear-gradient(#000 59%,transparent 100%) }
   .poster img { width:100%; transition:transform .5s cubic-bezier(.2,.65,.35,1) }
   @media(hover:hover) and (prefers-reduced-motion:no-preference) {
     article:hover .poster img { transform:scale(1.045) }
   }
+  details { position:absolute; inset:0 0 auto; aspect-ratio:4/3; pointer-events:none }
+  summary { pointer-events:auto; position:absolute; z-index:2; bottom:8cqw; left:6cqw; display:flex; gap:.45rem; align-items:center; font-weight:650; font-size:clamp(.8rem,3.5cqw,1rem); min-height:40px; padding:.46rem 3cqw; border-radius:2rem; border:1px solid #ffffff60; background:#040916cb; backdrop-filter:blur(10px); cursor:pointer }
+  summary::-webkit-details-marker, details[open] .show, details:not([open]) .hide { display:none }
+  summary:hover { background:white; color:#050c1b }
+  .screens { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--glow) 55%,var(--shade)), var(--shade) 73%); display:flex; align-items:center; justify-content:center }
+  .screens strong { position:absolute; z-index:2; right:5cqw; bottom:9cqw; font-size:clamp(.72rem,3.5cqw,1rem); color:var(--glow); background:var(--shade); border-radius:.6rem; padding:.25rem .45rem }
+  .screens img { width:24%; border-radius:3cqw; outline:2px solid #ffffff75; box-shadow:0 3cqw 7cqw #0009; transform:translateY(-13%); animation:unfold .4s ease-out }
+  .screens img:first-of-type { order:1; z-index:1 }
+  .screens img:nth-of-type(2) { transform:translateX(7%) translateY(-8%) scale(.88) rotate(-11deg) }
+  .screens img:last-of-type { order:2; transform:translateX(-7%) translateY(-8%) scale(.88) rotate(11deg) }
+  @keyframes unfold { from { opacity:0; transform:translateY(12%) scale(.75) } }
+  .hook { margin-top:1rem; min-height:3em; line-height:1.5; font-size:clamp(.9rem,4cqw,1.1rem); text-wrap:pretty; color:#ffffffde }
+  .hook b { color:var(--glow); margin-right:.25em }
   .card-copy { position:relative; margin-top:-6cqw; padding:0 7cqw 1.15rem }
   .product { display:flex; gap:3cqw; align-items:center }
   .product img { width:16cqw; border-radius:22%; box-shadow:0 4px 12px #0003 }

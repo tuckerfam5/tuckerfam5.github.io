@@ -9,7 +9,7 @@ const glance = [
   { title: 'App lock hides amounts', text: 'Widgets show “Budget Hidden” while Face ID lock is on.' },
 ];
 ---
-<AppPage app={app} glance={glance} updated="November 15, 2026">
+<AppPage app={app} glance={glance} updated="December 16, 2026">
   <Fragment slot="privacy">
     <p><strong>Nickel &amp; Dime collects no personal data.</strong> There are no accounts of our own, no sign-in, no servers, no ads, no analytics and no tracking. We never see your budgets, entries or receipts.</p>
 
@@ -21,7 +21,7 @@ const glance = [
     </ul>
 
     <h3>Shared budgets</h3>
-    <p>You can choose to share a budget with other people through iCloud. Only the people you invite can see it. Everyone in a shared budget sees its entries, including the name of the person who added each one. You can stop sharing or leave a shared budget at any time in More &rarr; Budgets.</p>
+    <p>You can choose to share a budget with other people through iCloud. Only the people you invite can see it. Everyone in a shared budget sees its entries, including the name of the person who added each one. You can stop sharing or leave a shared budget at any time in Settings &rarr; Budgets &amp; Sharing.</p>
 
     <h3>Receipts and Apple Intelligence</h3>
     <ul>
@@ -40,13 +40,13 @@ const glance = [
     <p>You can change any permission in the Settings app.</p>
 
     <h3>Backups and exports</h3>
-    <p>CSV exports and JSON backups are created on your device and go wherever you choose to send or save them.</p>
+    <p>You choose which CSV, OFX or QFX file to import from your bank. The app reads the file on your device. PDF reports, CSV exports and JSON backups are created on your device and go wherever you choose to send or save them.</p>
 
     <h3>Children</h3>
     <p>Nickel &amp; Dime isn't directed at children and collects no information from anyone.</p>
 
     <h3>Deleting your data</h3>
-    <p>Delete a budget in More &rarr; Budgets, or delete the app. To remove synced data from iCloud too, open Settings &rarr; your name &rarr; iCloud &rarr; Manage Storage and delete Nickel &amp; Dime's data.</p>
+    <p>Delete a budget in Settings &rarr; Budgets &amp; Sharing, or delete the app. To remove synced data from iCloud too, open Settings &rarr; your name &rarr; iCloud &rarr; Manage Storage and delete Nickel &amp; Dime's data.</p>
 
     <h3>Changes</h3>
     <p>If this policy ever changes, this page will show the change and a new date.</p>
@@ -56,9 +56,14 @@ const glance = [
     <ul>
       <li><strong>Getting started:</strong> on first launch, set up your budget, or tap "Explore with Sample Data" to look around first.</li>
       <li><strong>Syncing between devices:</strong> sign in to the same Apple Account with iCloud turned on, on each device. Changes usually appear within a minute while the app is open.</li>
-      <li><strong>Sharing a budget:</strong> More &rarr; Budgets &rarr; Sharing &rarr; Share Budget. The other person needs an Apple Account with iCloud. Choose whether they can make changes or only view.</li>
+      <li><strong>Sharing a budget:</strong> open Settings from the gear on Home. Choose Budgets &amp; Sharing, select your budget, then choose Share Budget under Sharing. The other person needs an Apple Account with iCloud. Choose whether they can make changes or only view.</li>
+      <li><strong>Split a purchase:</strong> tap +, enter the amount and choose Split Across Categories. Save becomes available when the parts add up to the total.</li>
+      <li><strong>Bank files:</strong> in Settings, find Data &amp; Backups and choose Import CSV or OFX. Select a CSV, OFX or QFX file. The app skips duplicates automatically.</li>
+      <li><strong>Payee rules:</strong> open Settings &rarr; Payee Rules to assign a category to future entries from a payee, including imports and Siri entries.</li>
+      <li><strong>Reports:</strong> open Wealth &rarr; Insights to export a PDF or a category summary CSV. Choose a month, quarter, year to date or full year.</li>
+      <li><strong>Activity:</strong> select several entries to change their category, mark them cleared or delete them together. In a shared budget, filter by the person who added the entry.</li>
       <li><strong>Bill reminders:</strong> edit a bill in the Plan tab and turn on a reminder. Mark it paid right from the notification.</li>
-      <li><strong>Backups:</strong> More &rarr; Data &amp; Backups makes a full backup, including receipt photos. Restoring creates a new budget and never overwrites an existing one.</li>
+      <li><strong>Backups:</strong> open Settings &rarr; Data &amp; Backups to save a full backup, including receipt photos. Restoring creates a new budget and never overwrites an existing one.</li>
       <li><strong>On an iPad or Mac:</strong> &#8984;N adds an entry.</li>
       <li><strong>Something wrong?</strong> Email <a href="mailto:boltbowl.support@gmail.com">boltbowl.support@gmail.com</a>. Please say which device you use and what happened. Never send your budget data, account numbers or receipts.</li>
     </ul>
