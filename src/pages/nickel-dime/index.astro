@@ -9,7 +9,7 @@ const glance = [
   { title: 'App lock hides amounts', text: 'Widgets show “Budget Hidden” while Face ID lock is on.' },
 ];
 ---
-<AppPage app={app} glance={glance} updated="December 16, 2026">
+<AppPage app={app} glance={glance} updated="December 21, 2026">
   <Fragment slot="privacy">
     <p><strong>Nickel &amp; Dime collects no personal data.</strong> There are no accounts of our own, no sign-in, no servers, no ads, no analytics and no tracking. We never see your budgets, entries or receipts.</p>
 
@@ -33,7 +33,7 @@ const glance = [
     <ul>
       <li><strong>Camera:</strong> only when you choose to photograph a receipt.</li>
       <li><strong>Photos:</strong> only the photos you pick are shared with the app.</li>
-      <li><strong>Notifications:</strong> only if you turn on bill reminders. They're scheduled on your device.</li>
+      <li><strong>Notifications:</strong> only if you turn on bill reminders or budget alerts. Both are created on your device.</li>
       <li><strong>Face ID, Touch ID or passcode:</strong> only if you turn on the app lock. Apple handles it; the app never receives biometric data.</li>
       <li><strong>Siri, Shortcuts, widgets and Spotlight</strong> show or log information on your own device when you ask. While the app lock is on, Spotlight results are removed and widgets (Home Screen, Lock Screen, StandBy and Apple Watch) show &ldquo;Budget Hidden&rdquo; instead of amounts, because a widget can't ask for Face ID. Turn the lock off to see amounts in widgets again.</li>
     </ul>
