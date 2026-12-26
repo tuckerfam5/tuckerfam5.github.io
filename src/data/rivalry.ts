@@ -25,8 +25,8 @@ export const episodes: Episode[] = [
 /** Where episodes post. A channel with an empty url stays hidden. */
 export const channels = [
   { name: 'Instagram', url: 'https://www.instagram.com/tuckerfam5/' },
-  { name: 'TikTok', url: '' },
-  { name: 'Facebook', url: '' },
+  { name: 'TikTok', url: 'https://www.tiktok.com/@b0ltsports' },
+  { name: 'Facebook', url: 'https://www.facebook.com/marc.tucker.315/' },
   { name: 'Threads', url: 'https://www.threads.com/@tuckerfam5' },
   { name: 'X', url: 'https://x.com/tuckerfam_5' },
 ].filter((c) => c.url);
