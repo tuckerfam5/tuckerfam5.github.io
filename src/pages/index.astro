@@ -1,17 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import StoreBadge from '../components/StoreBadge.astro';
 import Highlights from '../components/Highlights.astro';
+import AppCard from '../components/AppCard.astro';
 import Rivalry from '../components/Rivalry.astro';
 import { apps } from '../data/apps';
 ---
 <Base showcase
   title="tuckerfam5 apps: Bolt Bowl, Bolt Slapshot and Nickel & Dime"
   description="Robot sports and real-life budgets. Meet Bolt Bowl, Bolt Slapshot and Nickel & Dime, three independent apps by Marc Tucker. No ads, no tracking.">
+  <hero-drift>
   <section class="stage">
     <img class="stadium" alt="" width="1774" height="887" fetchpriority="high"
       src="/stadium.webp" srcset="/stadium-sm.webp 1064w, /stadium.webp 1774w"
-      sizes="(max-width:760px) 136vw, 85vw" />
+      sizes="(max-width:760px) 136vw, 88vw" />
     <div class="wrap">
       <h1>Robot sports.<br/><span>Real-life budgets.</span></h1>
       <p>Three apps by one independent developer.<br/>No ads. No tracking. No nonsense.</p>
@@ -23,6 +24,7 @@ import { apps } from '../data/apps';
       </div>
     </div>
   </section>
+  </hero-drift>
 
   <nav class="quick" aria-label="Open an app">
     {apps.map(a => <a href={`/${a.slug}/`}><img src={`/${a.slug}/icon.png`} alt="" width="50" height="50" />{a.name}</a>)}
@@ -30,106 +32,56 @@ import { apps } from '../data/apps';
 
   <div class="shelf">
   <section id="apps" class="wrap" aria-label="Apps">
-    {apps.map(a => (
-      <article style={`--shade:${a.theme.shade};--glow:${a.theme.accent}`}>
-        <a class="poster" href={`/${a.slug}/`} aria-hidden="true" tabindex="-1">
-          <img alt="" width="1200" height="900" src={`/${a.slug}/poster.webp`}
-            srcset={`/${a.slug}/poster-sm.webp 720w, /${a.slug}/poster.webp 1200w`}
-            sizes="(max-width: 760px) 92vw, (max-width: 1550px) 30vw, 470px" />
-        </a>
-        <details>
-          <summary>
-            <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><rect x="5" y="1" width="10" height="18" rx="2"/><path d="M8 16h4"/></svg>
-            <span class="show">See screens</span><span class="hide">Show artwork</span>
-            <span class="sr-only"> for {a.name}</span>
-          </summary>
-          <div class="screens">
-            {a.screenPreview && <strong>{a.screenPreview} preview</strong>}
-            {a.screens.map(screen => <img loading="lazy" width="660" height="1434" src={`/${a.slug}/screens/${screen.file}.webp`} alt={screen.alt} />)}
-          </div>
-        </details>
-        <div class="card-copy">
-          <a class="product" href={`/${a.slug}/`}>
-            <img alt="" src={`/${a.slug}/icon.png`} width="64" height="64" transition:name={`icon-${a.slug}`}/>
-            <div><h2 class="display-title">{a.name}</h2><p>{a.tagline}</p></div>
-          </a>
-          <p class="hook"><b>{a.release.version}</b> {a.hook}</p>
-          <div class="actions">
-            {a.storeUrl && <StoreBadge href={a.storeUrl} name={a.name} />}
-            <a class="action" href={`/${a.slug}/`} aria-label={`Explore ${a.name}`}>Explore
-              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
-            </a>
-          </div>
-          <div class="help">
-            <a href={`/${a.slug}/#privacy`} aria-label={`${a.name} privacy`}>Privacy</a>
-            <a href={`/${a.slug}/#support`} aria-label={`${a.name} support`}>Support</a>
-          </div>
-        </div>
-      </article>
-    ))}
+    {apps.map(a => <AppCard app={a} />)}
   </section>
   </div>
   <Rivalry />
   <section class="wrap intro">
     <h2 class="display-title">Hi, I’m Marc Tucker.</h2>
+    <div>
     <p>I make games you can buy once and play for good, and a budget planner that keeps your family’s finances private. No ads, no tracking, no extra accounts.</p>
     <p>Have a question or an idea? <a href="/support/">Get in touch</a>.</p>
+    </div>
   </section>
 </Base>
 
+<script>
+  /* The stadium art drifts a little against the mouse */
+  class HeroDrift extends HTMLElement {
+    connectedCallback() {
+      const art = this.querySelector<HTMLElement>('.stadium')!;
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      this.onpointermove = (e) => {
+        if (e.pointerType !== 'mouse' || still.matches) return;
+        const box = this.firstElementChild!.getBoundingClientRect();
+        const x = (e.clientX - box.left) / box.width - 0.5;
+        const y = (e.clientY - box.top) / box.height - 0.5;
+        art.style.translate = `${x * -30}px ${y * -16}px`;
+      };
+      this.querySelector<HTMLElement>('.stage')!.onpointerleave = () => { art.style.translate = ''; };
+    }
+  }
+  customElements.define('hero-drift', HeroDrift);
+</script>
+
 <style>
-  .stage { --art: min(84vw,1320px); min-height:clamp(405px,40vw,630px); display:grid; align-items:center; padding:var(--header) 0 3rem }
-  .stadium { position:absolute; width:var(--art); max-width:none; top:clamp(1rem,2vw,2.25rem); right:max(0px,50% - 805px); mask-image:linear-gradient(to right,transparent,#000 32%,#000 98%,transparent),linear-gradient(transparent,#000 8%,#000 81%,transparent 96%); mask-composite:intersect }
+  hero-drift { display:contents }
+  .stage { --art: min(86vw,1350px); min-height:clamp(405px,40vw,630px); display:grid; align-items:center; padding:var(--header) 0 3rem }
+  .stadium { position:absolute; width:var(--art); max-width:none; top:clamp(1rem,2vw,2.25rem); right:max(-18px,50% - 823px); transition:translate .35s ease-out; mask-image:linear-gradient(to right,transparent,#000 32%,#000 var(--edge,100%),transparent),linear-gradient(transparent,#000 8%,#000 81%,transparent 96%); mask-composite:intersect }
+  /* Wider than the art, so its right side needs to fade out too */
+  @media(min-width:1600px) { .stadium { --edge:94% } }
   h1 { font-size:clamp(2.45rem,5.05vw,5rem) }
   h1 span { color:transparent; background:linear-gradient(110deg,#6ddaff,#68ffc1); background-clip:text }
   .stage p { margin-top:1.2rem; font-size:clamp(1rem,1.57vw,1.55rem); letter-spacing:-.025em; line-height:1.42 }
   .quick { display:none }
   .shelf { background:linear-gradient(var(--color-night) 0 28%, transparent 28%) }
   #apps { position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.75rem,1.25vw,1.4rem); scroll-margin-top:-3rem }
-  article { position:relative; background:var(--shade); color:white; overflow:hidden; border-radius:clamp(1rem,1.55vw,1.55rem); container-type:inline-size; box-shadow:0 10px 32px #0001 }
-  .poster { display:block; mask-image:linear-gradient(#000 59%,transparent 100%) }
-  .poster img { width:100%; transition:transform .5s cubic-bezier(.2,.65,.35,1) }
-  @media(hover:hover) and (prefers-reduced-motion:no-preference) {
-    article:hover .poster img { transform:scale(1.045) }
-  }
-  details { position:absolute; inset:0 0 auto; aspect-ratio:4/3; pointer-events:none }
-  summary { pointer-events:auto; position:absolute; z-index:2; bottom:8cqw; left:6cqw; display:flex; gap:.45rem; align-items:center; font-weight:650; font-size:clamp(.8rem,3.5cqw,1rem); min-height:40px; padding:.46rem 3cqw; border-radius:2rem; border:1px solid #ffffff60; background:#040916cb; backdrop-filter:blur(10px); cursor:pointer }
-  summary::-webkit-details-marker, details[open] .show, details:not([open]) .hide { display:none }
-  summary:hover { background:white; color:#050c1b }
-  .screens { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--glow) 55%,var(--shade)), var(--shade) 73%); display:flex; align-items:center; justify-content:center }
-  .screens strong { position:absolute; z-index:2; right:5cqw; bottom:9cqw; font-size:clamp(.72rem,3.5cqw,1rem); color:var(--glow); background:var(--shade); border-radius:.6rem; padding:.25rem .45rem }
-  .screens img { width:24%; border-radius:3cqw; outline:2px solid #ffffff75; box-shadow:0 3cqw 7cqw #0009; transform:translateY(-13%); animation:unfold .4s ease-out }
-  .screens img:first-of-type { order:1; z-index:1 }
-  .screens img:nth-of-type(2) { transform:translateX(7%) translateY(-8%) scale(.88) rotate(-11deg) }
-  .screens img:last-of-type { order:2; transform:translateX(-7%) translateY(-8%) scale(.88) rotate(11deg) }
-  @keyframes unfold { from { opacity:0; transform:translateY(12%) scale(.75) } }
-  .hook { margin-top:1rem; min-height:3em; line-height:1.5; font-size:clamp(.9rem,4cqw,1.1rem); text-wrap:pretty; color:#ffffffde }
-  .hook b { color:var(--glow); margin-right:.25em }
-  .card-copy { position:relative; margin-top:-6cqw; padding:0 7cqw 1.15rem }
-  .product { display:flex; gap:3cqw; align-items:center }
-  .product img { width:16cqw; border-radius:22%; box-shadow:0 4px 12px #0003 }
-  .product h2 { font-size:clamp(1.5rem,8.65cqw,2.6rem); letter-spacing:-.04em }
-  .product p { font-size:clamp(.85rem,4.38cqw,1.18rem); margin-top:.25rem; line-height:1.3 }
-  .card-copy .actions { margin-top:1.35rem; gap:7cqw }
-  .card-copy .action { font-size:clamp(.95rem,4.35cqw,1.15rem); gap:.3rem }
-  .help { display:flex; gap:1.6rem; margin-top:.6rem; font-size:.94rem }
-  .help a { display:inline-block; padding:.5rem 0 }
-  .help a, .intro a { text-decoration:underline; text-underline-offset:.25em }
-  .help a:hover, .intro a:hover { text-decoration-thickness:2px }
-  .intro { padding-top:clamp(2.5rem,4.5vw,5rem) }
-  .intro h2 { font-size:clamp(2rem,3vw,3rem); margin-bottom:1rem }
-  .intro p { font-size:clamp(1rem,1.4vw,1.25rem); max-width:76ch; margin-top:.4rem; line-height:1.55 }
-  @container (max-width: 325px) {
-    .card-copy { padding-inline:5cqw }
-    .card-copy .actions { gap:.85rem; flex-wrap:wrap }
-    .card-copy :global(.actions a:first-child) { padding-inline:.55rem; gap:.4rem }
-    .card-copy .action { font-size:.875rem }
-  }
-  @container (max-width: 276px) {
-    .product { min-height:5.2rem }
-    .card-copy .actions { flex-direction:column; align-items:start; gap:.3rem; margin-top:.65rem }
-    .help { margin-top:0 }
-  }
+  .intro { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:1rem 2.5rem; padding-top:clamp(3rem,6vw,5.5rem) }
+  .intro a { text-decoration:underline; text-underline-offset:.25em }
+  .intro a:hover { text-decoration-thickness:2px }
+  .intro h2 { font-size:clamp(2rem,3.9vw,3.5rem) }
+  .intro p { font-size:clamp(1.0625rem,1.5vw,1.3125rem); max-width:76ch; line-height:1.55 }
+  .intro p + p { margin-top:.9rem }
   @media(min-width:761px) and (max-width:1020px) {
     .stage { padding-bottom:2rem }
     .stadium { top:50%; transform:translateY(-45%); right:-2%; mask-image:linear-gradient(to right,transparent 13%,#000 37%),linear-gradient(transparent,#000 8%,#000 81%,transparent 96%) }
@@ -151,6 +103,7 @@ import { apps } from '../data/apps';
     .quick a { width:32%; max-width:9rem; display:grid; justify-items:center; gap:.5rem; font-size:clamp(.71rem,3.3vw,.95rem); font-weight:600 }
     .quick img { border-radius:22%; box-shadow:0 0 0 1px #ffffff30 }
     #apps { grid-template-columns:1fr; max-width:480px; gap:1.25rem }
+    .intro { grid-template-columns:minmax(0,1fr) }
   }
   @media(max-width:379px) {
     .stage .wrap { width:calc(100% - 1.25rem) }
