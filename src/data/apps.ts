@@ -7,6 +7,8 @@ export type App = {
   release: { version: string; summary: string };
   screenPreview?: string;
   hook: string;
+  /** Homepage section: heading and the text under it */
+  home: { headline: string; blurb: string };
   platforms: string;
   /** App Store link. Leave empty until the app is live. */
   storeUrl: string;
@@ -32,6 +34,10 @@ export const apps: App[] = [
     tagline: '7-on-7 robot football',
     pitch: 'Cross the defuse line before the ball explodes. Call plays against a Game Center friend or take your team through a 17-game season.',
     hook: 'Play under the lights in Thunder Hall.',
+    home: {
+      headline: 'Cross the line before the ball explodes.',
+      blurb: 'Call plays against a Game Center friend or take your team through a 17-game season.',
+    },
     release: {
       version: '2.1',
       summary: 'Thunder Hall goes from Skylight to Electric Night, then turns gold for the Bolt Bowl final. Spot one-wheeled runners, find your first target on each play card and watch the ball’s bright heat belt.',
@@ -58,6 +64,10 @@ export const apps: App[] = [
     tagline: 'Arcade robot hockey',
     pitch: 'Charge the puck with a pass, shatter the glass with a hit and chase the Bolt Cup through an 84-game season.',
     hook: 'Try 5-on-5 in Quick Game.',
+    home: {
+      headline: 'Charge the puck. Shatter the glass.',
+      blurb: 'Play 3-on-3 or 5-on-5 in Quick Game, then chase the Bolt Cup through an 84-game season.',
+    },
     release: {
       version: '1.4',
       summary: 'Choose 3-on-3 or 5-on-5 in Quick Game. Season stays 3-on-3. Listen for five team goal horns, try left-handed touch controls and check the box score after the final buzzer.',
@@ -82,6 +92,10 @@ export const apps: App[] = [
     name: 'Nickel & Dime',
     tagline: 'Private family budgeting',
     hook: 'See what you spent each day.',
+    home: {
+      headline: 'Real-life budgets.',
+      blurb: 'Check what’s left after bills, see daily spending on a calendar and decide where last month’s leftover money goes. Share a family budget through iCloud.',
+    },
     pitch: 'Check what’s left after bills, see daily spending on a calendar and decide where last month’s leftover money goes. Share a family budget through iCloud.',
     release: {
       version: '1.4',

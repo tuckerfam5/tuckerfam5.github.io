@@ -117,6 +117,7 @@ button { cursor: pointer }
   .site-head .wrap { font-size:clamp(1.05rem,4.5vw,1.25rem); gap:.5rem }
   .site-head nav { gap:clamp(.65rem,3vw,1rem); font-size:.84rem }
   .site-head button { margin-right:-.65rem }
+  .site-head .minor { display:none }
   .site-foot { justify-content:space-between; gap:.8rem }
   .site-foot nav { margin:0; width:100%; justify-content:space-between; gap:.45rem }
   .actions { gap:1rem }
