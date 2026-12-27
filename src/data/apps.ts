@@ -90,9 +90,9 @@ export const apps: App[] = [
     platforms: 'iPhone, iPad, Mac and Apple Watch',
     storeUrl: 'https://apps.apple.com/us/app/nickel-dime-budget-planner/id6837355273',
     screens: [
-      { file: 'calendar-14', title: 'See spending by day', description: 'Open Calendar in Activity to see daily spending and income. Tap a date to see the entries behind the total.', alt: 'December Activity calendar with daily amounts and December 20 selected' },
-      { file: 'leftovers-14', title: 'Plan what rolls over', description: 'Keep leftover grocery money for next month or put it toward an emergency fund. For savings, make the transfer at your bank too.', alt: 'November leftovers with groceries rolling over, dining money saved and transport money moved to utilities' },
-      { file: 'home-14', title: 'See what’s left', description: 'Check your daily allowance after setting aside money for budgeted bills you haven’t paid yet.', alt: 'Household budget with $448.67 left in December and $37.39 per day' },
+      { file: 'payday-15', title: 'Budget by payday', description: 'Start a new budget each payday. See your income, everyday amounts and bills, and what you haven’t planned yet.', alt: 'Payday budget for December 11 to 24 with $160.53 left and a paycheck plan showing $1,860.38 not planned yet' },
+      { file: 'income-15', title: 'See what’s coming in', description: 'Coming Income in Wealth lists your next paychecks and their total. Open Cash Flow Forecast to look up to three months ahead.', alt: 'Insights screen with three upcoming paychecks and $6,300.00 expected through January 22' },
+      { file: 'calendar-15', title: 'See spending by day', description: 'Open Calendar in Activity to see daily spending and income. Tap a date to see the entries behind the total.', alt: 'December Activity calendar with daily amounts and December 22 selected' },
     ],
     theme: {
       bg: 'radial-gradient(90% 90% at 85% 10%, #2f8a5f 0%, transparent 65%), #0f3a26',
