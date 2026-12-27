@@ -40,14 +40,15 @@ const glance = [
     <p>You can change any permission in the Settings app.</p>
 
     <h3>Backups and exports</h3>
-    <p>The app automatically keeps daily backup copies on your device. If you choose a backup folder, it saves copies there too. If that folder belongs to a cloud storage service, that service stores the copies under its own privacy policy. We never receive your backups.</p>
     <p>You choose which CSV, OFX or QFX file to import from your bank. The app reads the file on your device. PDF reports, CSV exports and JSON backups are created on your device and go wherever you choose to send or save them.</p>
+    <p><strong>Automatic Backup</strong> keeps recent copies of your budgets on your device, without receipt photos. They go away if you delete the app, and you can delete them or turn this off in Settings &rarr; Data &amp; Backups. Copies of a budget you delete stay on the device for 30 days, so you can get it back.</p>
+    <p>If you choose a folder, copies with receipt photos are saved there too. They aren't encrypted, so anyone who can open that folder can read them. If the folder is in a cloud service, that service's privacy policy applies to it. We never receive any of these copies.</p>
 
     <h3>Children</h3>
     <p>Nickel &amp; Dime isn't directed at children and collects no information from anyone.</p>
 
     <h3>Deleting your data</h3>
-    <p>Delete a budget in Settings &rarr; Budgets &amp; Sharing, or delete the app. To remove synced data from iCloud too, open Settings &rarr; your name &rarr; iCloud &rarr; Manage Storage and delete Nickel &amp; Dime's data. Backups and exports you saved to a folder of your own stay there until you delete them.</p>
+    <p>Delete a budget in Settings &rarr; Budgets &amp; Sharing, or delete the app. Copies in Automatic Backup, and any in a folder you chose, are deleted separately. To remove synced data from iCloud too, open Settings &rarr; your name &rarr; iCloud &rarr; Manage Storage and delete Nickel &amp; Dime's data.</p>
 
     <h3>Changes</h3>
     <p>If this policy ever changes, this page will show the change and a new date.</p>
@@ -56,8 +57,8 @@ const glance = [
   <Fragment slot="support">
     <ul>
       <li><strong>Getting started:</strong> on first launch, set up your budget, or tap "Explore with Sample Data" to look around first.</li>
-      <li><strong>Shared budgets and multiple devices</strong> need the latest version on every device to show the same amounts. Budgeting by payday needs version 1.5 or later on all of them, including those of the people you share with. Older versions keep showing the monthly budget.</li>
-      <li><strong>Budget by payday:</strong> choose Payday under Budget by Month or Payday. Each payday starts a new budget with your everyday amounts and the bills due before the next payday. Budgets stay monthly unless you switch.</li>
+      <li><strong>Shared budgets and multiple devices</strong> need the latest version on every device to show the same amounts. Versions before 1.5 keep showing a monthly budget, even if you budget by payday.</li>
+      <li><strong>Budgeting by payday:</strong> open the Budget tab and choose Budget by Month or Payday. Each payday then starts a new budget. You can go back to months at any time.</li>
       <li><strong>Coming Income:</strong> open Wealth to see your upcoming paychecks and their total.</li>
       <li><strong>Budget alerts</strong> are optional. Turn them on in Settings for a notification at 80% and another if you exceed the budget.</li>
       <li><strong>Leftover money</strong> can stay in the same budget, move to another budget, go toward a savings goal or stay behind. Recording savings in the app doesn’t transfer money at your bank.</li>
@@ -69,7 +70,7 @@ const glance = [
       <li><strong>Reports:</strong> open Wealth &rarr; Insights to export a PDF or a category summary CSV. Choose a month, quarter, year to date or full year.</li>
       <li><strong>Activity:</strong> select several entries to change their category, mark them cleared or delete them together. In a shared budget, filter by the person who added the entry.</li>
       <li><strong>Bill reminders:</strong> edit a bill in the Plan tab and turn on a reminder. Mark it paid right from the notification.</li>
-      <li><strong>Backups:</strong> the app keeps daily copies on your device, and in a folder you choose if you want one. Open Settings &rarr; Data &amp; Backups to restore one or to save a full backup yourself, including receipt photos. Restoring creates a new budget and never overwrites an existing one.</li>
+      <li><strong>Backups:</strong> open Settings &rarr; Data &amp; Backups to save a full backup, including receipt photos. The app also keeps recent copies on your device automatically, and in a folder if you choose one. Restoring creates a new budget and never overwrites an existing one.</li>
       <li><strong>On an iPad or Mac:</strong> &#8984;N adds an entry.</li>
       <li><strong>Something wrong?</strong> Email <a href="mailto:boltbowl.support@gmail.com">boltbowl.support@gmail.com</a>. Please say which device you use and what happened. Never send your budget data, account numbers or receipts.</li>
     </ul>
