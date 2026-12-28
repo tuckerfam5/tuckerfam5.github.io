@@ -13,7 +13,7 @@ Home page, privacy policies and support pages for my apps, built with [Astro](ht
 - Screenshots: add portrait WebP images in `public/<app>/screens/`. List each in `screens` in `src/data/apps.ts` with a file name (without extension), title, description and alt text.
 - Cover art: `public/stadium{,-sm}.webp` (2:1) and `public/<app>/poster{,-sm}.webp` (4:3). The artwork is promotional illustration. Gallery images show the actual apps. The first three also fan out over each app's homepage card, with the first in front.
 - Game highlights: a silent portrait H.264 clip at `public/<app>/highlight.mp4` with the `highlight` description in `src/data/apps.ts`. The homepage plays the clips in app order on request.
-- The Rivalry episodes: `src/data/rivalry.ts`. Each Sunday, add the thumbnail to `src/assets/rivalry/` (`ep-2.png`, `ep-3.jpg` and so on, any size), then copy the top entry, paste it above itself and change its number, title, date, thumbnail and link. Until a thumbnail file exists, the site shows both robots instead. The newest episode shows as the large poster, and older ones move into a list.
+- The Rivalry episodes: `src/data/rivalry.ts`. Each Sunday, add the poster and the video to `src/assets/rivalry/` (`rivalry-ep2.jpg` and `rivalry-ep2.mp4`), then copy the top entry, paste it above itself and change its number, poster, video, title and date. The newest episode gets the large player, and with two or more episodes a list appears for picking one. Without a video file, the poster links to Instagram. Export videos as H.264 MP4 with fast start, under 100 MB (GitHub's limit); 720×1280 is plenty.
 
 ## Running locally
 

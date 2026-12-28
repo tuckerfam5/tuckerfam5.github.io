@@ -1,15 +1,25 @@
 ---
 import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { episodes, channels } from '../data/rivalry';
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/rivalry/*.{png,jpg,jpeg,webp,avif}', { eager: true });
-const thumbs = new Map(Object.entries(files).map(([path, file]) => [path.split('/').pop()!.replace(/\.\w+$/, ''), file.default]));
-const [latest, ...older] = episodes.map((e) => ({
-  ...e,
-  image: thumbs.get(e.thumbnail),
-  day: new Date(`${e.date} UTC`).toISOString().slice(0, 10),
+const byName = <T,>(files: Record<string, T>) =>
+  new Map(Object.entries(files).map(([path, file]) => [path.split('/').pop()!.replace(/\.\w+$/, ''), file]));
+const posters = byName(import.meta.glob<ImageMetadata>('../assets/rivalry/*.{png,jpg,jpeg,webp,avif}', { eager: true, import: 'default' }));
+const videos = byName(import.meta.glob<string>('../assets/rivalry/*.mp4', { eager: true, query: '?url', import: 'default' }));
+
+const list = await Promise.all(episodes.map(async (e) => {
+  const image = posters.get(e.poster);
+  return {
+    ...e,
+    name: `Episode\u00a0${e.number}\u00a0— ${e.title}`,
+    day: new Date(`${e.date} UTC`).toISOString().slice(0, 10),
+    image,
+    src: videos.get(e.video),
+    frame: image && (await getImage({ src: image, width: Math.min(720, image.width) })).src,
+  };
 }));
+const latest = list[0];
 const ratio = latest.image ? latest.image.width / latest.image.height : 4 / 3;
 ---
 <section id="rivalry" class="wrap" aria-labelledby="rivalry-title">
@@ -17,55 +27,113 @@ const ratio = latest.image ? latest.image.width / latest.image.height : 4 / 3;
     <div class="about">
       <h2 id="rivalry-title" class="display-title">The Rivalry</h2>
       <p class="line">The Bolt Bowl robot vs the Bolt Slapshot robot. New episode every Sunday.</p>
-      <h3><a href={latest.link}>Episode&nbsp;{latest.number}&nbsp;— {latest.title}</a></h3>
-      <time datetime={latest.day}>{latest.date}</time>
-      <ul class="channels" aria-label="Watch The Rivalry on">
-        {channels.map((c) => <li><a href={c.url}>{c.name}</a></li>)}
-      </ul>
-      {older.length > 0 && (
-        <ol class="older" reversed aria-label="Earlier episodes">
-          {older.map((e) => (
+      <h3 data-title>{latest.name}</h3>
+      <time data-date datetime={latest.day}>{latest.date}</time>
+    </div>
+
+    <div class="art">
+      {latest.src
+        ? <Fragment>
+            <video src={latest.src} poster={latest.frame} aria-label={latest.name} controls playsinline preload="none"></video>
+            <button type="button" hidden aria-label={`Play ${latest.name}`}>
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2v16l13-8Z"/></svg>
+            </button>
+          </Fragment>
+        : <a href={channels[0].url} aria-label={`${latest.name} on ${channels[0].name}`}>
+            {latest.image
+              ? <Image src={latest.image} alt="" widths={[360, 720, 1000]} sizes={ratio < 1 ? '(max-width:760px) 70vw, 350px' : '(max-width:760px) 80vw, 560px'} loading="lazy" />
+              : <Fragment>
+                  <img src="/bolt-bowl/poster-sm.webp" alt="" width="720" height="540" loading="lazy" />
+                  <img class="rival" src="/bolt-slapshot/poster-sm.webp" alt="" width="720" height="540" loading="lazy" />
+                </Fragment>}
+          </a>}
+    </div>
+
+    <div class="more">
+      {list.length > 1 && (
+        <ol class="picker" reversed aria-label="Episodes">
+          {list.map((e, i) => (
             <li>
-              <a href={e.link}>
+              <a href={e.src ?? channels[0].url} data-video={e.src} data-poster={e.frame} data-name={e.name} data-day={e.day} aria-current={i === 0 ? 'true' : undefined}>
                 <span class="thumb">
                   {e.image
                     ? <Image src={e.image} alt="" width={176} loading="lazy" />
                     : <img src="/bolt-slapshot/poster-sm.webp" alt="" width="720" height="540" loading="lazy" />}
                 </span>
-                <span><strong>Episode&nbsp;{e.number}&nbsp;— {e.title}</strong><time datetime={e.day}>{e.date}</time></span>
+                <span><strong>{e.name}</strong><time datetime={e.day}>{e.date}</time></span>
               </a>
             </li>
           ))}
         </ol>
       )}
+      <h4 id="rivalry-follow">Follow the series</h4>
+      <ul class="channels" aria-labelledby="rivalry-follow">
+        {channels.map((c) => <li><a href={c.url}>{c.name}</a></li>)}
+      </ul>
       <p class="note">Episodes are AI animation made from my game screenshots, not gameplay.</p>
     </div>
-    <a class="art" href={latest.link} aria-hidden="true" tabindex="-1">
-      {latest.image
-        ? <Image src={latest.image} alt="" widths={[360, 720, 1000]} sizes={ratio < 1 ? '(max-width:760px) 70vw, 350px' : '(max-width:760px) 80vw, 560px'} loading="lazy" />
-        : <Fragment>
-            <img src="/bolt-bowl/poster-sm.webp" alt="" width="720" height="540" loading="lazy" />
-            <img class="rival" src="/bolt-slapshot/poster-sm.webp" alt="" width="720" height="540" loading="lazy" />
-          </Fragment>}
-    </a>
   </rivalry-panel>
 </section>
 
 <script>
-  /* The newest thumbnail tilts toward the mouse */
   class RivalryPanel extends HTMLElement {
     connectedCallback() {
       const art = this.querySelector<HTMLElement>('.art')!;
+      const video = art.querySelector('video');
+      const button = art.querySelector('button');
+
+      /* The poster tilts toward the mouse until the episode plays */
       const still = matchMedia('(prefers-reduced-motion: reduce)');
       this.onpointermove = (e) => {
-        if (e.pointerType !== 'mouse' || still.matches) return;
+        if (e.pointerType !== 'mouse' || still.matches || art.classList.contains('playing')) return;
         const box = this.getBoundingClientRect();
         const x = (e.clientX - box.left) / box.width - 0.5;
         const y = (e.clientY - box.top) / box.height - 0.5;
         art.style.transform = `rotateX(${y * -10}deg) rotateY(${x * 20}deg)`;
       };
       this.onpointerleave = () => { art.style.transform = ''; };
+      if (!video || !button) return;
+
+      /* One large play button first, then the browser's own controls */
+      const idle = (on: boolean) => {
+        button.hidden = !on;
+        video.controls = !on;
+        art.classList.toggle('playing', !on);
+      };
+      const play = () => {
+        art.style.transform = '';
+        idle(false);
+        video.focus({ preventScroll: true });
+        video.play().catch(() => { /* The controls remain available. */ });
+      };
+      idle(true);
+      button.onclick = play;
+      video.onended = () => {
+        if (document.fullscreenElement) return;
+        video.load();
+        idle(true);
+      };
+
+      const picks = [...this.querySelectorAll<HTMLAnchorElement>('.picker a[data-video]')];
+      picks.forEach((pick) => pick.onclick = (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        const { video: src, poster, name, day } = pick.dataset;
+        this.querySelector('.picker [aria-current]')?.removeAttribute('aria-current');
+        pick.setAttribute('aria-current', 'true');
+        this.querySelector('[data-title]')!.textContent = name!;
+        const date = this.querySelector<HTMLTimeElement>('[data-date]')!;
+        date.textContent = pick.querySelector('time')!.textContent;
+        date.dateTime = day!;
+        video.poster = poster ?? '';
+        video.src = src!;
+        video.setAttribute('aria-label', name!);
+        button.setAttribute('aria-label', `Play ${name}`);
+        art.scrollIntoView({ block: 'nearest' });
+        play();
+      });
     }
+    disconnectedCallback() { this.querySelector('video')?.pause(); }
   }
   customElements.define('rivalry-panel', RivalryPanel);
 </script>
@@ -73,41 +141,50 @@ const ratio = latest.image ? latest.image.width / latest.image.height : 4 / 3;
 <style>
   #rivalry { margin-top:clamp(5rem,7vw,7rem); scroll-margin-top:4rem }
   rivalry-panel {
-    display:grid; grid-template-columns:minmax(0,1fr) clamp(16rem,40%,35rem); gap:clamp(2rem,6vw,6rem); align-items:center;
+    display:grid; grid-template-columns:minmax(0,1fr) clamp(16rem,40%,35rem); column-gap:clamp(2rem,6vw,6rem); align-items:center;
     padding:0 clamp(1.75rem,6vw,6rem) 0 clamp(1.75rem,4.5vw,4.5rem); perspective:1100px;
     color:#fff; border-radius:clamp(1rem,1.55vw,1.55rem); background:linear-gradient(100deg,#3a2606,#0a1428 46%,#06324d);
   }
   .tall { grid-template-columns:minmax(0,1fr) clamp(16rem,25vw,21.9rem) }
-  .about { padding-block:2.5rem }
+  .about { align-self:end; padding-top:2.5rem }
+  .more { grid-column:1; align-self:start; padding-bottom:2.5rem }
   h2 { font-size:clamp(2.4rem,4.4vw,4rem) }
   .line { margin-top:.9rem; font-size:clamp(1.0625rem,1.5vw,1.3125rem); line-height:1.5; max-width:27em; text-wrap:pretty }
   h3 { margin-top:clamp(1.5rem,2.6vw,2.4rem); max-width:16em; font:800 clamp(1.375rem,2vw,1.8rem)/1.15 var(--font-display); letter-spacing:-.03em; text-wrap:balance }
-  h3 a:hover, .older a:hover strong { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.18em }
+  .picker a:hover strong, .picker [aria-current] strong { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.18em }
   time { display:block; margin-top:.5rem; color:#f5c542 }
-  .channels { display:flex; flex-wrap:wrap; gap:.1rem 1.5rem; margin-top:1rem }
+  .channels { display:flex; flex-wrap:wrap; gap:.1rem 1.5rem }
+  h4 { margin-top:clamp(1.25rem,2vw,1.75rem); font-weight:700 }
   .channels a { display:inline-block; padding:.65rem 0; font-weight:600; color:#35d6ff; text-decoration:underline; text-underline-offset:.25em }
   .channels a:hover { text-decoration-thickness:2px }
   .note { margin-top:.9rem; font-size:.875rem; line-height:1.5; color:#ffffffc4 }
 
-  /* The newest thumbnail stands taller than the panel, at its own shape */
-  .art { position:relative; display:block; margin-block:-2.75rem; aspect-ratio:var(--ratio); overflow:hidden; border-radius:1.1rem; background:#041d37; box-shadow:0 18px 50px #000a; transform:rotateY(-7deg); transition:transform .35s ease-out }
+  /* The player stands taller than the panel, at its own shape */
+  .art { grid-area:1/2/3/3; position:relative; margin-block:-2.75rem; aspect-ratio:var(--ratio); overflow:hidden; border-radius:1.1rem; background:#041d37; box-shadow:0 18px 50px #000a; transform:rotateY(-7deg); transition:transform .35s ease-out }
+  .art.playing { transform:none }
+  .art video { width:100%; height:100%; object-fit:cover; background:#000 }
+  .art button { position:absolute; inset:0; width:100%; cursor:pointer }
+  .art button:focus-visible { outline-offset:-5px }
+  .art button svg { position:absolute; left:50%; top:39%; width:4.75rem; padding:1.35rem 1.2rem 1.35rem 1.5rem; translate:-50% -50%; color:#050c1b; background:#fff; border-radius:50%; box-shadow:0 6px 24px #0009; transition:scale .2s }
+  .art button:hover svg { scale:1.08 }
   .art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
   /* Stand-in until the thumbnail file exists: both robots, split on the diagonal */
   .art img:not(:only-child) { width:62%; object-position:47% 30% }
   .art .rival { left:auto; right:0; object-position:44% 30%; clip-path:polygon(39% 0,100% 0,100% 100%,0 100%) }
 
-  .older { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr)); gap:1rem 1.5rem; margin-top:1.25rem }
-  .older a { display:flex; gap:.9rem; align-items:center }
+  .picker { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr)); gap:1rem 1.5rem; margin-top:1.25rem }
+  .picker a { display:flex; gap:.9rem; align-items:center }
   .thumb { flex:none; width:4.5rem; aspect-ratio:1; overflow:hidden; border-radius:.75rem; background:#041d37 }
   .thumb img { width:100%; height:100%; object-fit:cover; object-position:50% 65% }
-  .older strong { display:block; font:700 1rem/1.3 var(--font-display); letter-spacing:-.02em; text-wrap:balance }
-  .older time { margin-top:.25rem; font-size:.875rem }
+  .picker strong { display:block; font:700 1rem/1.3 var(--font-display); letter-spacing:-.02em; text-wrap:balance }
+  .picker time { margin-top:.25rem; font-size:.875rem }
 
   @media(max-width:760px) {
     #rivalry { margin-top:2.5rem }
     rivalry-panel, .tall { grid-template-columns:minmax(0,1fr); gap:0; max-width:480px; margin-inline:auto; padding-inline:1.5rem }
-    .about { padding-block:2rem 1.75rem }
-    .art { width:100%; margin:0 auto -1.75rem }
-    .tall .art { width:78% }
+    .about { padding-top:2rem }
+    .more { padding-bottom:1.75rem }
+    .art { grid-area:auto; width:100%; margin:1.5rem auto 0 }
+    .tall .art { width:min(100%,20rem) }
   }
 </style>
