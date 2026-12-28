@@ -23,6 +23,6 @@ npm run dev      # http://localhost:4321
 npm run build    # writes the site to dist/
 ```
 
-## One-time setup
+## Publishing
 
-In the repository's Settings → Pages, set **Source** to **GitHub Actions**. Until then GitHub keeps serving the old HTML files in the repository root, which are kept for that reason.
+Pushing to `main` builds and publishes the site. In the repository's Settings → Pages, **Source** must stay set to **GitHub Actions**.
