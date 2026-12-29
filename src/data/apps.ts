@@ -39,9 +39,9 @@ export const apps: App[] = [
     platforms: 'iPhone, iPad and Mac',
     storeUrl: 'https://apps.apple.com/app/id6824889857',
     screens: [
-      { file: 'stadium', title: 'Read the defense', description: 'It’s first and goal. Snap the ball and find an open receiver before the defense closes in.', alt: 'San Francisco lined up near the goal line under the stadium lights' },
-      { file: 'friend', title: 'Play a friend', description: 'Pick your team and colors. The host chooses the game length. When both players tap Ready, it’s kickoff time.', alt: 'Online waiting room with team colors, game length and a Ready button' },
-      { file: 'playbook', title: 'Call the play', description: 'Choose a route, then flip the play to attack the other side. Use Practice to run it again against the same defense.', alt: 'Four passing plays with receiver routes on first and goal' },
+      { file: 'final-22', title: 'Play for the trophy', description: 'Playoff games open with both teams’ colors. Reach the Bolt Bowl final, where the winner takes the trophy.', alt: 'San Francisco 404ers against the Bit Buckets in the Bolt Bowl, with a Winner Takes the Trophy banner over the field' },
+      { file: 'bracket-22', title: 'Follow the bracket', description: 'See who you play next and how the other games ended. Your run is saved after every game.', alt: 'Bolt Bowl Run screen with three rounds won, the final matchup and the playoff bracket' },
+      { file: 'trophy-22', title: 'Win it all', description: 'Finish your run without a loss to lift the trophy. Tap Share to send a picture of your win.', alt: 'Bolt Bowl Champions screen with a gold trophy and a 27 to 14 win for the San Francisco 404ers' },
     ],
     theme: {
       bg: 'radial-gradient(90% 90% at 85% 15%, #3b3110 0%, transparent 60%), #0b1020',
