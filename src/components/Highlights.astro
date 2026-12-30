@@ -23,17 +23,21 @@ const games = game ? [game] : apps.filter(a => a.highlight);
   class GameHighlights extends HTMLElement {
     connectedCallback() {
       const dialog = this.querySelector('dialog')!;
-      const video = dialog.querySelector('video')!;
+      /* Page transitions replace <video> after this runs, so find it at the moment of use */
+      const player = () => dialog.querySelector('video')!;
       const clips = [...dialog.querySelectorAll<HTMLButtonElement>('[data-game]')];
       const caption = dialog.querySelector('p')!;
       let current = 0;
       const show = (index: number) => {
         current = index;
         const button = clips[index];
+        const video = player();
         clips.forEach((b,i) => b.setAttribute('aria-pressed', String(i === index)));
         caption.textContent = button.dataset.description!;
         video.setAttribute('aria-label', button.textContent + ' gameplay');
         video.src = '/' + button.dataset.game + '/highlight.mp4';
+        video.muted = true;
+        video.onended = () => { if (current + 1 < clips.length && dialog.open) show(current + 1) };
         video.play().catch(() => { /* Native controls remain available. */ });
       };
       this.querySelector('button')!.onclick = () => {
@@ -41,8 +45,7 @@ const games = game ? [game] : apps.filter(a => a.highlight);
         show(0);
       };
       clips.forEach((b,i) => b.onclick = () => show(i));
-      video.onended = () => { if (current + 1 < clips.length && dialog.open) show(current + 1) };
-      dialog.onclose = () => { video.pause(); video.removeAttribute('src'); video.load() };
+      dialog.onclose = () => { const video = player(); video.pause(); video.removeAttribute('src'); video.load() };
       dialog.onclick = event => { if (event.target === dialog) dialog.close() };
     }
   }
