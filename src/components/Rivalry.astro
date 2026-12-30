@@ -79,7 +79,8 @@ const ratio = latest.image ? latest.image.width / latest.image.height : 4 / 3;
   class RivalryPanel extends HTMLElement {
     connectedCallback() {
       const art = this.querySelector<HTMLElement>('.art')!;
-      const video = art.querySelector('video');
+      /* Page transitions replace <video> after this runs, so find it at the moment of use */
+      const player = () => art.querySelector('video')!;
       const button = art.querySelector('button');
 
       /* The poster tilts toward the mouse until the episode plays */
@@ -92,27 +93,28 @@ const ratio = latest.image ? latest.image.width / latest.image.height : 4 / 3;
         art.style.transform = `rotateX(${y * -10}deg) rotateY(${x * 20}deg)`;
       };
       this.onpointerleave = () => { art.style.transform = ''; };
-      if (!video || !button) return;
+      if (!player() || !button) return;
 
       /* One large play button first, then the browser's own controls */
       const idle = (on: boolean) => {
         button.hidden = !on;
-        video.controls = !on;
+        player().controls = !on;
         art.classList.toggle('playing', !on);
       };
       const play = () => {
         art.style.transform = '';
         idle(false);
+        const video = player();
+        video.onended = () => {
+          if (document.fullscreenElement) return;
+          video.load();
+          idle(true);
+        };
         video.focus({ preventScroll: true });
         video.play().catch(() => { /* The controls remain available. */ });
       };
       idle(true);
       button.onclick = play;
-      video.onended = () => {
-        if (document.fullscreenElement) return;
-        video.load();
-        idle(true);
-      };
 
       const picks = [...this.querySelectorAll<HTMLAnchorElement>('.picker a[data-video]')];
       picks.forEach((pick) => pick.onclick = (e) => {
@@ -125,6 +127,7 @@ const ratio = latest.image ? latest.image.width / latest.image.height : 4 / 3;
         const date = this.querySelector<HTMLTimeElement>('[data-date]')!;
         date.textContent = pick.querySelector('time')!.textContent;
         date.dateTime = day!;
+        const video = player();
         video.poster = poster ?? '';
         video.src = src!;
         video.setAttribute('aria-label', name!);
