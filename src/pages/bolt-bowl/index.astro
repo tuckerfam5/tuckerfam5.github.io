@@ -9,12 +9,12 @@ const glance = [
   { title: 'Nothing to sell', text: 'We collect nothing, so there is nothing to share, keep or delete.' },
 ];
 ---
-<AppPage app={app} glance={glance} updated="December 19, 2026" hasAbout>
+<AppPage app={app} glance={glance} updated="December 30, 2026" hasAbout>
   <Fragment slot="privacy">
     <p><strong>Bolt Bowl collects no personal data.</strong></p>
     <ul>
       <li>Bolt Bowl has no accounts of its own, no ads, no analytics and no tracking.</li>
-      <li>Your teams, save slots and settings are stored on your device. If you're signed in to iCloud and iCLOUD SAVES is on, your save slots also go to your own iCloud, so you can play them on your other Apple devices. Apple keeps them in your iCloud account; we never see them. To delete a save everywhere, use END CAREER in the game.</li>
+      <li>Your save slots, Bolt Bowl Run, trophies, settings and last Quick Game teams are stored on your device. If you're signed in to iCloud and iCLOUD SAVES is on, they also go to your own iCloud, so you have them on your other Apple devices. Apple keeps them in your iCloud account; we never see them. To delete a career everywhere, use END CAREER in the game. Its trophies stay in your TROPHY CASE. To remove everything from iCloud, turn iCLOUD SAVES off on each device, then delete Bolt Bowl's data in Apple's iCloud storage settings.</li>
       <li><strong>Game Center (optional):</strong> if you're signed in to Apple's Game Center, the game sends your scores and achievements to Game Center for its leaderboards. Apple handles that data under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. We don't see it. You can play solo while signed out.</li>
       <li><strong>PLAY A FRIEND (optional):</strong> you need Game Center to play a friend. The game sends your moves and your Game Center name to your friend's device through Apple's Game Center, so you can play together. Your friend sees your Game Center name. There is no chat. We don't see or keep any of it.</li>
       <li>About once a week the game downloads a small public file of team results from GitHub. The request sends nothing about you or your games. Like any website, GitHub's servers see the internet address that asks for the file (see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). Bolt Bowl never receives it.</li>
@@ -27,10 +27,11 @@ const glance = [
     <ul>
       <li><strong>How to play:</strong> in the game, open HOW TO PLAY from the main menu.</li>
       <li><strong>Bolt Bowl Run</strong> is on the main menu. Pick a team and choose Rookie, Pro or All-Pro. Win every game to take the trophy. One loss ends the run. The game saves your run after every game, so you can stop and come back later.</li>
-      <li><strong>Play a Friend</strong> requires Game Center on both devices. Invite a friend from PLAY A FRIEND, pick your teams and both tap READY. Online games run without pausing. Version 2.2 can still play friends on 2.0 and 2.1.</li>
+      <li><strong>Trophies and rewards:</strong> win a Bolt Bowl Run or a Season title and a gold trophy goes in your TROPHY CASE, on the main menu. Your first win unlocks the gold ball trail, wins with 3 different teams the gold touchdown, and wins with 5 different teams the champion's end zone. Switch them on or off in the TROPHY CASE or in Settings.</li>
+      <li><strong>Play a Friend</strong> requires Game Center on both devices. Invite a friend from PLAY A FRIEND, pick your teams and both tap READY. Online games run without pausing. Version 2.3 can still play friends on 2.0, 2.1 and 2.2.</li>
       <li><strong>Practice:</strong> choose PRACTICE on the main menu. After a play, RUN IT AGAIN repeats the same play and defense. NEW SPOT moves the ball and PLAYS opens the playbook.</li>
       <li><strong>Saves:</strong> the game has three save slots and saves by itself. If a save ever can't be read, the game keeps it aside instead of writing over it, and offers to restore the last good copy.</li>
-      <li><strong>iCloud saves:</strong> with iCLOUD SAVES on in Settings, your Season careers show up on every iPhone, iPad and Mac signed in to the same iCloud. If two devices changed the same career, the game shows both and asks which one to keep.</li>
+      <li><strong>iCloud saves:</strong> with iCLOUD SAVES on in Settings, your Season careers, Bolt Bowl Run, trophies and settings show up on every iPhone, iPad and Mac signed in to the same iCloud. All your devices need version 2.3 or newer to share runs, trophies and settings. If two devices changed the same career, the game shows both and asks which one to keep. Trophies from all your devices add up.</li>
       <li><strong>This week's matchups</strong> need the internet about once a week. Without it, the game uses the last results it has, and Pick Your Own always works.</li>
       <li><strong>Something wrong?</strong> Email <a href="mailto:boltbowl.support@gmail.com">boltbowl.support@gmail.com</a>. Please say which device you use and what happened.</li>
     </ul>
