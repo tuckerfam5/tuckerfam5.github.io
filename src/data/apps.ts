@@ -90,8 +90,8 @@ export const apps: App[] = [
     platforms: 'iPhone, iPad, Mac and Apple Watch',
     storeUrl: 'https://apps.apple.com/us/app/nickel-dime-budget-planner/id6837355273',
     screens: [
+      { file: 'keypad-16', title: 'Do the math as you log', description: 'Add, subtract, multiply or divide right in the keypad. The total updates as you type.', alt: 'New entry for Farmers Market showing $61.30, worked out in the keypad from $42.80 + $18.50' },
       { file: 'payday-15', title: 'Budget by payday', description: 'Start a new budget each payday. See your income, everyday amounts and bills, and what you haven’t planned yet.', alt: 'Payday budget for December 11 to 24 with $160.53 left and a paycheck plan showing $1,860.38 not planned yet' },
-      { file: 'income-15', title: 'See what’s coming in', description: 'Coming Income in Wealth lists your next paychecks and their total. Open Cash Flow Forecast to look up to three months ahead.', alt: 'Insights screen with three upcoming paychecks and $6,300.00 expected through January 22' },
       { file: 'calendar-15', title: 'See spending by day', description: 'Open Calendar in Activity to see daily spending and income. Tap a date to see the entries behind the total.', alt: 'December Activity calendar with daily amounts and December 22 selected' },
     ],
     theme: {
